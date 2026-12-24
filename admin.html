@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#082a40">
+  <title>Admin dashboard | BJS Premier League</title>
+  <link rel="icon" type="image/png" href="images/brand/bjs-premier-league-logo.png">
+  <link rel="apple-touch-icon" href="images/brand/bjs-premier-league-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="admin-page">
+  <main class="admin-main">
+    <section class="admin-login c" id="lock">
+      <div class="login-brand"><img src="images/brand/bjs-premier-league-logo.png" alt="BJS Premier League"><span>Admin workspace</span></div>
+      <a class="login-back" href="index.html">← Back to league site</a>
+      <h1>Welcome back</h1>
+      <p>Sign in to manage registrations and verify payments.</p>
+      <label for="key">Admin key</label>
+      <div class="login-key"><input id="key" type="password" autocomplete="current-password" placeholder="Enter your private key"><button type="button" id="toggle-key" aria-label="Show admin key">Show</button></div>
+      <button class="btn btn-primary login-submit" id="go" type="button">Open dashboard <span>→</span></button>
+      <div id="lm" class="msg err" role="status" aria-live="polite"></div>
+    </section>
+
+    <section id="panel" class="admin-shell hide">
+      <aside class="admin-sidebar">
+        <div class="admin-brand"><img src="images/brand/bjs-premier-league-logo.png" alt=""><span>BJS <b>Premier League</b></span></div>
+        <nav class="admin-nav" aria-label="Admin navigation">
+          <button class="active" type="button" data-tab="overview"><span>⌂</span> Overview</button>
+          <button type="button" data-tab="players"><span>♟</span> Players</button>
+          <button type="button" data-tab="owners"><span>◆</span> Team owners</button>
+        </nav>
+        <div class="sidebar-bottom">
+          <a href="index.html">View league site ↗</a>
+          <button id="logout" type="button">Sign out</button>
+        </div>
+      </aside>
+      <div class="admin-workspace">
+        <header class="admin-topbar">
+          <div><p class="admin-eyebrow">PRIVATE WORKSPACE</p><h1>Registration overview</h1></div>
+          <div class="topbar-actions">
+            <button class="icon-button" id="refresh" type="button" title="Refresh data" aria-label="Refresh data">↻</button>
+            <button class="team-button" id="manage-teams" type="button">Manage teams</button>
+            <a class="sheet-button" id="sheets-link" href="#" target="_blank" rel="noopener">Open Google Sheet <span>↗</span></a>
+          </div>
+        </header>
+
+        <div class="admin-content">
+          <section class="metric-grid" id="overview">
+            <article class="metric-card"><div class="metric-icon blue">♟</div><div><span>Players</span><strong id="cp">0</strong><small id="cp-paid">0 payments verified</small></div></article>
+            <article class="metric-card"><div class="metric-icon gold">◆</div><div><span>Team owners</span><strong id="co">0</strong><small id="co-approved">0 approvals</small></div></article>
+            <article class="metric-card"><div class="metric-icon coral">!</div><div><span>Needs review</span><strong id="pending-count">0</strong><small>Payments or approvals</small></div></article>
+          </section>
+
+          <section class="admin-tools">
+            <div class="search-field"><span>⌕</span><input id="q" type="search" placeholder="Search name, team, email or phone"></div>
+            <div class="admin-export">
+              <button class="export-button" id="xp" type="button">↓ Players CSV</button>
+              <button class="export-button" id="xo" type="button">↓ Owners CSV</button>
+            </div>
+          </section>
+          <div class="msg" id="admin-message" role="status" aria-live="polite"></div>
+
+          <section class="admin-table-card" data-section="players">
+            <div class="admin-section-heading"><div><p class="section-kicker">PLAYER REGISTRATIONS</p><h2>Players</h2></div><span class="table-count" id="player-count">0 records</span></div>
+            <div class="admin-table-wrap"><table id="tp"></table></div>
+          </section>
+          <section class="admin-table-card" data-section="owners">
+            <div class="admin-section-heading"><div><p class="section-kicker">OWNER APPLICATIONS</p><h2>Team owners</h2></div><span class="table-count" id="owner-count">0 records</span></div>
+            <div class="admin-table-wrap"><table id="to"></table></div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+  <dialog class="lightbox" id="admin-lightbox" aria-label="Registration image">
+    <button class="lightbox-close" id="admin-image-close" type="button" aria-label="Close image">×</button>
+    <img id="admin-image" alt="">
+    <p id="admin-image-caption"></p>
+  </dialog>
+  <dialog class="team-manager" id="team-manager" aria-labelledby="team-manager-title">
+    <div class="team-manager-head"><div><p>AUCTION SETUP</p><h2 id="team-manager-title">Final team names</h2></div><button type="button" id="team-manager-close" aria-label="Close team manager">×</button></div>
+    <div class="team-name-grid" id="team-name-grid"></div>
+    <div class="team-manager-actions"><button type="button" class="export-button" id="team-manager-cancel">Cancel</button><button type="button" class="sheet-button" id="team-manager-save">Save team names</button></div>
+  </dialog>
+  <script src="js/config.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

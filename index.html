@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F7F9FC">
+  <meta name="description" content="BJS Premier League — Season 2, Kurundwad, 30–31 January 2027.">
+  <title>BJS Premier League | Season 2</title>
+  <link rel="icon" type="image/png" href="images/brand/bjs-premier-league-logo.png">
+  <link rel="apple-touch-icon" href="images/brand/bjs-premier-league-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bjs-launching">
+  <div class="bjs-launch-reveal" id="bjs-launch-reveal" role="status" aria-label="Loading BJS Premier League">
+    <div class="bjs-launch-mark">
+      <span class="bjs-launch-ring"></span>
+      <img src="images/brand/bjs-premier-league-logo.png" alt="BJS Premier League">
+    </div>
+  </div>
+  <nav class="nav" aria-label="Main navigation">
+    <a class="brand" href="#home" aria-label="BJS Premier League">
+      <img class="brand-logo" src="images/brand/bjs-premier-league-logo.png" alt="BJS Premier League, Kurundwad Season 2, 2027">
+      <span class="header-ball-animation" aria-hidden="true">
+        <dotlottie-player src="images/animations/cricket-ball-header.lottie" background="transparent" speed="1" loop autoplay></dotlottie-player>
+      </span>
+    </a>
+    <div class="nav-title" aria-label="BJS Premier League, Season 2, Kurundwad">
+      <strong>BJS Premier League</strong>
+      <small>Season 2 · Kurundwad</small>
+    </div>
+    <div class="nav-links" id="primary-links">
+      <a href="#sponsors" data-i18n="navPartners">भागीदार</a>
+      <a href="#team-owners" data-i18n="navTeams">संघ</a>
+      <a href="#winners" data-i18n="navChampions">सीझन १</a>
+      <a href="#about" data-i18n="navAbout">आमच्याबद्दल</a>
+      <a href="#schedule" data-i18n="navJourney">प्रवास</a>
+      <a href="#committee" data-i18n="navCommittee">समिती</a>
+      <a class="mobile-section-link" href="#rules" data-i18n="navRules">नियम</a>
+      <a href="#faq" data-i18n="navFaq">प्रश्न</a>
+      <a class="mobile-section-link" href="#register" data-i18n="navRegister">नोंदणी करा <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="nav-actions">
+      <button class="lang-toggle" id="lang-toggle" type="button" aria-label="Switch language to Marathi">मराठी</button>
+      <a class="nav-cta" href="#register" data-i18n="navRegister">नोंदणी करा <span aria-hidden="true">↗</span></a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Open menu" aria-controls="primary-links" aria-expanded="false"><span aria-hidden="true"></span></button>
+    </div>
+  </nav>
+
+  <main>
+    <header class="hero" id="home">
+      <div class="hero-visuals" aria-hidden="true">
+        <img class="hero-image" src="images/hero/cricket-hero-full-hd.png" alt="">
+      </div>
+      <div class="hero-animation" aria-hidden="true">
+        <dotlottie-player src="images/animations/cricket-fever.lottie" background="transparent" speed="1" loop autoplay></dotlottie-player>
+      </div>
+      <div class="hero-content">
+        <h1 data-i18n="heroTitle">एकत्र खेळूया.<br><span>एकत्र जल्लोष करूया.</span></h1>
+        <p data-i18n="heroCopy">जैन समाजातील खेळाडू, एक खेळपट्टी आणि अविस्मरणीय क्षण. तुमची जागा आजच निश्चित करा.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#register" data-go="player"><span data-i18n="playerRegister">खेळाडू म्हणून नोंदणी</span><span aria-hidden="true">↗</span></a>
+          <a class="btn btn-outline" href="#schedule"><span data-i18n="exploreLeague">लीग एक्सप्लोर करा</span><span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-bottom">
+          <div class="hero-note"><span class="note-icon" aria-hidden="true">✦</span><span data-i18n="communityNote">खेळा. नाती जोडा. जल्लोष करा.</span></div>
+          <div class="cd" id="cd" aria-live="polite"></div>
+        </div>
+      </div>
+      <a class="scroll-cue" href="#about"><span></span><small data-i18n="scrollLabel">खाली स्क्रोल करा</small></a>
+    </header>
+
+    <section id="register" class="section register-section">
+      <div class="in">
+        <div class="registration-animation" aria-hidden="true">
+          <dotlottie-player src="images/animations/registration-cricket-bounce.lottie" background="transparent" speed="1" loop autoplay></dotlottie-player>
+        </div>
+        <div class="section-heading rv"><span class="section-kicker" data-i18n="registerKicker">नोंदणी</span><h2 data-i18n="registerTitle">तुमचा <span>सीझन सुरू करा.</span></h2><p data-i18n="registerSub">खेळाडू म्हणून नोंदणी करा किंवा संघमालक म्हणून सहभागी व्हा.</p></div>
+        <div class="tabs rv"><button id="b-player" class="on" type="button" data-i18n="playerTab">Player</button><button id="b-owner" type="button" data-i18n="ownerTab">Team owner</button><a class="mode-admin" href="admin.html" data-i18n="adminTab">Admin</a></div>
+        <div class="form-card rv" id="f-player">
+          <div class="form-intro"><h3 data-i18n="playerFormTitle">खेळाडू नोंदणी</h3><p data-i18n="requiredHint">तारांकित (*) माहिती आवश्यक आहे.</p></div>
+          <div class="existing-registration hide" id="p-existing" role="status" aria-live="polite"></div>
+          <template id="player-payment-panel"><div class="payment-panel"><div><span class="payment-kicker" data-i18n="playerFeeLabel">खेळाडू नोंदणी शुल्क</span><strong id="player-fee">₹३००</strong></div><div class="upi-details"><span data-i18n="upiLabel">UPI ID</span><code id="player-upi-id">vrualase-7@okhdfcbank</code><span>Google Pay number</span><code class="gpay-number">8888604215</code></div><button class="btn btn-primary upi-pay disabled" id="player-pay" type="button" disabled aria-disabled="true" data-i18n="payWithUpi">UPI अॅपमधून पेमेंट</button><p class="payment-note" id="payment-note" data-i18n="demoPaymentNote">पेमेंट लिंक लाभार्थ्याचे नाव आणि सुरक्षित बॅकएंड निश्चित होईपर्यंत बंद राहील.</p><small data-i18n="upiApps">GPay, PhonePe, Paytm किंवा Amazon Pay वापरा.</small></div></template>
+          <div class="fg" id="pf"></div><button class="btn btn-primary" id="psub" type="button"><span data-i18n="submitPlayer">नोंदणी सादर करा</span><span aria-hidden="true">↗</span></button><div class="msg" id="pmsg" role="status" aria-live="polite"></div>
+        </div>
+        <div class="form-card rv hide" id="f-owner">
+          <div class="form-intro"><h3 data-i18n="ownerFormTitle">संघमालक नोंदणी</h3><p data-i18n="requiredHint">तारांकित (*) माहिती आवश्यक आहे.</p></div>
+          <div class="existing-registration hide" id="o-existing" role="status" aria-live="polite"></div>
+          <template id="owner-payment-panel"><div class="payment-panel"><div><span class="payment-kicker" data-i18n="ownerFeeLabel">संघमालक नोंदणी शुल्क</span><strong id="owner-fee">₹७,०००</strong></div><div class="upi-details"><span data-i18n="upiLabel">UPI ID</span><code class="owner-upi-id">vrualase-7@okhdfcbank</code><span>Google Pay number</span><code class="gpay-number">8888604215</code></div><button class="btn btn-primary upi-pay disabled" id="owner-pay" type="button" disabled aria-disabled="true" data-i18n="payWithUpi">UPI अॅपमधून पेमेंट</button><p class="payment-note" id="owner-payment-note" data-i18n="demoPaymentNote">पेमेंट लिंक लाभार्थ्याचे नाव आणि सुरक्षित बॅकएंड निश्चित होईपर्यंत बंद राहील.</p><small data-i18n="upiApps">GPay, PhonePe, Paytm किंवा Amazon Pay वापरा.</small></div></template>
+          <div class="fg" id="of"></div><button class="btn btn-primary" id="osub" type="button"><span data-i18n="submitOwner">सादर करा</span><span aria-hidden="true">↗</span></button><div class="msg" id="omsg" role="status" aria-live="polite"></div>
+          <div class="owner-access"><div class="form-intro"><h3 data-i18n="ownerAccessTitle">माझा संघ डॅशबोर्ड</h3><p data-i18n="ownerAccessCopy">अॅडमिनकडून मंजुरी मिळाल्यानंतर तुमच्या ईमेलवर लॉगिन कोड मागवा.</p></div><label for="owner-login-email" data-i18n="emailLabel">ईमेल</label><input id="owner-login-email" type="email" autocomplete="email"><button class="btn btn-outline owner-login-button" id="owner-request-code" type="button" data-i18n="sendCode">लॉगिन कोड पाठवा</button><div class="owner-otp hide" id="owner-otp"><label for="owner-code" data-i18n="otpLabel">ईमेलवर आलेला ६ अंकी कोड</label><input id="owner-code" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code"><button class="btn btn-primary" id="owner-verify-code" type="button" data-i18n="verifyCode">कोड तपासा</button></div><div class="msg" id="owner-login-message" role="status" aria-live="polite"></div><div class="owner-dashboard hide" id="owner-dashboard"><button class="btn btn-outline" id="owner-logout" type="button" data-i18n="logout">लॉगआउट</button><div id="owner-team-data"></div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sponsors" class="section section-tint">
+      <div class="in"><div class="section-heading rv"><span class="section-kicker" data-i18n="partnersKicker">आमचे भागीदार</span><h2 data-i18n="partnersTitle">चांगल्या खेळाला <span>चांगली साथ.</span></h2><p data-i18n="partnersSub">आमच्या यशात सहभागी होणाऱ्या भागीदारांचे स्वागत.</p></div><div class="g sponsor-grid" id="sg"></div></div>
+    </section>
+
+    <section id="team-owners" class="section section-tint">
+      <div class="in"><div class="section-heading rv"><span class="section-kicker" id="team-owners-kicker"></span><h2 id="team-owners-title"></h2><p id="team-owners-sub"></p><p id="team-owners-status" class="field-note" role="status" aria-live="polite" hidden></p></div><div class="g team-owner-grid" id="tg"></div></div>
+    </section>
+
+    <section id="winners" class="section" hidden>
+      <div class="in"><div class="section-heading rv"><span class="section-kicker" data-i18n="championsKicker">सीझन १ • संस्मरणीय क्षण</span><h2 data-i18n="championsTitle">सीझन १ <span>अविस्मरणीय क्षण.</span></h2><p data-i18n="championsSub">सीझन १ मधील विजेते, उपविजेते आणि उल्लेखनीय कामगिरीचा गौरव.</p></div><div class="g" id="wg"></div></div>
+    </section>
+
+    <section id="about" class="section section-about">
+      <div class="in about-story">
+        <button class="about-photo rv" type="button" data-lightbox="images/gallery/season-2-action.jpg" data-caption="Batting under the floodlights" aria-label="Open cricket photo">
+          <img id="about-image" src="images/gallery/season-2-action.jpg" alt="Cricketer batting under bright stadium floodlights" loading="lazy">
+          <span class="about-photo-caption" data-i18n="aboutPhotoLabel">Season 2 · Kurundwad</span>
+        </button>
+        <div class="about-copy-block">
+          <div class="section-heading rv"><span class="section-kicker" data-i18n="aboutKicker">About the league</span><h2 data-i18n="aboutTitle">A cricket weekend in Kurundwad.<br><span>Our community, on the pitch.</span></h2><p data-i18n="aboutSub">Cricket. Culture. Community.</p></div>
+          <div class="league-facts rv">
+            <article><span data-i18n="seasonFact">Season</span><strong>02 <small> / 2027</small></strong></article>
+            <article><span data-i18n="weekendFact">Match weekend</span><strong data-i18n="weekendDates">30–31 January</strong></article>
+            <article><span data-i18n="locationFact">Location</span><strong data-i18n="locationName">Kurundwad</strong></article>
+          </div>
+          <p class="about-copy rv" data-i18n="aboutCopy">BJS Premier League brings players and team owners together in Kurundwad for Season 2. Register, meet your team, and take your place in the local cricket weekend.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="schedule" class="section section-dark">
+      <div class="in">
+        <div class="section-heading rv"><span class="section-kicker" data-i18n="journeyKicker">कसा असेल प्रवास?</span><h2 data-i18n="journeyTitle">पहिल्या नोंदणीपासून<br><span>चषकापर्यंत.</span></h2><p data-i18n="journeySub">सीझनमधील प्रत्येक टप्पा, स्पष्ट आणि रोमांचक.</p></div>
+        <div class="timeline">
+          <article class="timeline-item rv"><span class="step-number">01</span><div><h3 data-i18n="stepOne">नोंदणी</h3><p data-i18n="stepOneCopy">खेळाडू आणि संघमालक आपली नोंदणी करतात.</p></div></article>
+          <article class="timeline-item rv"><span class="step-number">02</span><div><h3 data-i18n="stepTwo">संघमालक निश्चिती</h3><p data-i18n="stepTwoCopy">नोंदणीनुसार समिती संघमालकांची माहिती पडताळते.</p></div></article>
+          <article class="timeline-item rv"><span class="step-number">03</span><div><h3 data-i18n="stepThree">खेळाडू ऑक्शन</h3><p data-i18n="stepThreeCopy">ऑक्शनमध्ये संघासाठी खेळाडूंची निवड होते.</p></div></article>
+          <article class="timeline-item rv"><span class="step-number">04</span><div><h3 data-i18n="stepFour">लीग सामने</h3><p data-i18n="stepFourCopy">टर्फवर ओव्हर-मर्यादित सामन्यांचा थरार.</p></div></article>
+          <article class="timeline-item rv"><span class="step-number">05</span><div><h3 data-i18n="stepFive">फायनल आणि गौरव</h3><p data-i18n="stepFiveCopy">उपांत्य, अंतिम सामना आणि पुरस्कार सोहळा.</p></div></article>
+        </div>
+        <div class="event-meta rv"><span>⌖ <span data-i18n="venueLabel">स्थळ</span>: <b id="venue"></b></span><span>◷ <span data-i18n="dateLabel">तारीख</span>: <b id="evd"></b></span></div>
+      </div>
+    </section>
+
+    <section id="committee" class="section" hidden>
+      <div class="in"><div class="section-heading rv"><span class="section-kicker" data-i18n="committeeKicker">पडद्यामागची टीम</span><h2 data-i18n="committeeTitle">समर्पित <span>आयोजन समिती.</span></h2><p data-i18n="committeeSub">लीगला मैदानात आणणारे आपले लोक.</p></div><div class="g" id="cg"></div></div>
+    </section>
+
+    <section id="rules" class="section">
+      <div class="in rules-layout"><div class="section-heading rv"><span class="section-kicker" data-i18n="rulesKicker">खेळाची भावना</span><h2 data-i18n="rulesTitle">नियम जे <span>खेळ सुंदर ठेवतात.</span></h2><p data-i18n="rulesSub">सर्वांसाठी निष्पक्ष, सुरक्षित आणि आनंदी खेळ.</p></div>
+        <ul class="rules-list rv"><li data-i18n="ruleOne">नोंदणी करताना खरी माहिती द्या; समिती तपशील पडताळू शकते.</li><li data-i18n="ruleTwo">सामने ठरलेल्या षटकांनुसार खेळवले जातील; अंतिम नियम समिती जाहीर करेल.</li><li data-i18n="ruleThree">नोंदणी केल्याने संघात निवड निश्चित होत नाही; निवड प्रक्रियेचा निर्णय अंतिम असेल.</li><li data-i18n="ruleFour">पंच आणि समितीचा निर्णय अंतिम. कोणताही आक्षेप कर्णधारामार्फत नोंदवा.</li><li data-i18n="ruleFive">खिलाडूवृत्ती जपा. गैरवर्तन किंवा नशा केल्यास स्पर्धेतून निलंबन होऊ शकते.</li><li data-i18n="ruleSix">जर्सी आणि लागू नोंदणी शुल्काबद्दलची माहिती समिती कळवेल.</li></ul>
+      </div>
+    </section>
+
+    <section id="faq" class="section section-tint">
+      <div class="in"><div class="section-heading rv"><span class="section-kicker" data-i18n="faqKicker">माहिती हवी आहे?</span><h2 data-i18n="faqTitle">तुमचे प्रश्न, <span>आमची उत्तरे.</span></h2></div>
+        <details class="rv"><summary data-i18n="faqOne">नोंदणी कोणासाठी खुली आहे?</summary><p data-i18n="faqOneAnswer">जैन समाजातील इच्छुक खेळाडू आणि संघमालक नोंदणी करू शकतात.</p></details>
+        <details class="rv"><summary data-i18n="faqTwo">नोंदणी शुल्क किती आहे?</summary><p id="fee"></p></details>
+        <details class="rv"><summary data-i18n="faqThree">संघमालकांची निवड कशी होते?</summary><p data-i18n="faqThreeAnswer">समिती संघमालकांच्या नोंदणीची माहिती पडताळून अंतिम निर्णय कळवते.</p></details>
+        <details class="rv"><summary data-i18n="faqFour">नोंदणीनंतर पुढे काय?</summary><p data-i18n="faqFourAnswer">समिती WhatsApp वर तुमच्याशी संपर्क साधेल.</p></details>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-layout">
+      <a class="footer-brand" href="#home"><img class="brand-logo" src="images/brand/bjs-premier-league-logo.png" alt="BJS Premier League, Kurundwad Season 2, 2027"><span class="brand-copy"><small>BJS Premier League</small></span></a>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="#sponsors" data-i18n="navPartners">Partners</a>
+        <a href="#team-owners" data-i18n="navTeams">Teams</a>
+        <a href="#winners" data-i18n="navChampions">Season 1</a>
+        <a href="#about" data-i18n="navAbout">About</a>
+        <a href="#schedule" data-i18n="navJourney">The journey</a>
+        <a href="#rules" data-i18n="navRules">Rules</a>
+        <a href="#faq" data-i18n="navFaq">FAQs</a>
+        <a href="#register" data-i18n="navRegister">Register <span aria-hidden="true">↗</span></a>
+        <a href="admin.html">Admin</a>
+      </nav>
+
+  <aside class="social-dock footer-socials" id="social-dock" aria-label="Connect with BJS">
+    <a class="social-link social-instagram" id="social-instagram" href="#" target="_blank" rel="noopener noreferrer" aria-label="BJS on Instagram">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="18" cy="6" r="1" class="social-dot"></circle></svg><span data-i18n="instagramLink">Instagram</span>
+    </a>
+    <a class="social-link social-whatsapp" id="social-whatsapp" href="#" target="_blank" rel="noopener noreferrer" aria-label="Join the BJS WhatsApp group" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.7a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.5-4.9A8.4 8.4 0 1 1 20.5 11.7Z"></path><path d="M9 8.5c.2-.5.4-.5.7-.5h.5c.2 0 .4.1.5.4l.7 1.7c.1.2.1.4 0 .6l-.5.7c-.1.2-.2.3-.1.5.5.9 1.3 1.6 2.2 2 .2.1.4.1.5-.1l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.2.1.3.2.3.4 0 .2-.1 1-.7 1.5-.5.5-1.3.7-2 .5-1.8-.5-3.4-1.6-4.6-3.1-1-1.2-1.6-2.7-1.7-3.7 0-.5.2-1 .6-1.3Z"></path></svg><span data-i18n="whatsappLink">WhatsApp group</span>
+    </a>
+  </aside>
+      <p class="footer-motto" data-i18n="footerLine">The game is ours. Our community makes it special.</p>
+  <p class="footer-credit">Website designed &amp; developed by <a href="https://abhishekmagdum.netlify.app" target="_blank" rel="noopener noreferrer">Abhishek Magdum</a></p>
+    </div>
+  </footer>
+
+  <dialog class="upi-dialog" id="upi-chooser" aria-labelledby="upi-chooser-title">
+    <div class="upi-dialog-head">
+      <div><h2 id="upi-chooser-title" data-i18n="upiChooserTitle">UPI अॅप निवडा</h2><p data-i18n="upiChooserHelp">तुमच्या फोनमध्ये असलेले अॅप निवडा. पेमेंटची रक्कम आणि तपशील आपोआप भरले जातील.</p></div>
+      <button class="upi-dialog-close" id="upi-chooser-close" type="button" aria-label="Close payment options"><span aria-hidden="true">×</span></button>
+    </div>
+    <p class="upi-amount"><span data-i18n="upiAmountLabel">पेमेंट रक्कम</span><strong id="upi-chooser-amount"></strong></p>
+    <div class="upi-app-options">
+      <a class="upi-app-option" id="upi-gpay" href="#"><span class="upi-app-mark gpay-mark">G</span><strong>Google Pay</strong><span aria-hidden="true">↗</span></a>
+      <a class="upi-app-option" id="upi-phonepe" href="#"><span class="upi-app-mark phonepe-mark">पे</span><strong>PhonePe</strong><span aria-hidden="true">↗</span></a>
+      <a class="upi-app-option" id="upi-paytm" href="#"><span class="upi-app-mark paytm-mark">P</span><strong>Paytm</strong><span aria-hidden="true">↗</span></a>
+      <a class="upi-app-option" id="upi-other" href="#"><span class="upi-app-mark other-upi-mark">UPI</span><strong data-i18n="otherUpiApp">इतर UPI अॅप</strong><span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="upi-manual"><p data-i18n="upiFallback">अॅप उघडले नाही तर UPI ID कॉपी करून अॅपमध्ये पेमेंट करा.</p>    <code id="upi-chooser-id">vrualase-1@oksbi</code><button class="upi-copy-button" id="copy-upi-id" type="button" data-i18n="copyUpiId">UPI ID कॉपी करा</button></div>
+    <p class="upi-copy-status" id="upi-copy-status" role="status" aria-live="polite"></p>
+  </dialog>
+
+  <dialog class="registration-confirmation" id="registration-confirmation" aria-labelledby="registration-confirmation-title">
+    <div class="success-confetti" aria-hidden="true">
+      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    </div>
+    <span class="registration-success-mark" aria-hidden="true">✓</span>
+    <h2 id="registration-confirmation-title" data-i18n="registrationSuccessTitle">नोंदणी यशस्वी!</h2>
+    <p data-i18n="registrationSuccessMessage">तुमची नोंदणी प्राप्त झाली आहे.</p>
+    <p id="registration-email-status"></p>
+    <div class="application-reference"><span data-i18n="applicationReference">अर्ज क्रमांक</span><code id="registration-reference"></code></div>
+    <button class="btn btn-primary" id="registration-confirmation-close" type="button" data-i18n="closeConfirmation">बंद करा</button>
+  </dialog>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Photo viewer">
+    <button class="lightbox-close" type="button" aria-label="Close photo">×</button>
+    <img id="lightbox-image" alt="">
+    <p id="lightbox-caption"></p>
+  </dialog>
+
+  <!-- From Uiverse.io by Mahmoud-walid - https://uiverse.io/Mahmoud-walid/cuddly-dingo-93
+  MIT License, Copyright (c) Jerry Low - https://codepen.io/jerrylow/pen/JjdrmwY -->
+  <div class="registration-loader-overlay" id="registration-loader" role="status" aria-live="polite" aria-atomic="true" hidden>
+    <div class="registration-real-ball-loader" aria-hidden="true">
+      <div class="registration-real-ball">
+        <div class="registration-real-ball-inner">
+          <div class="registration-real-ball-line"></div>
+          <div class="registration-real-ball-line registration-real-ball-line-two"></div>
+          <div class="registration-real-ball-oval"></div>
+          <div class="registration-real-ball-oval registration-real-ball-oval-two"></div>
+        </div>
+      </div>
+      <div class="registration-real-ball-shadow"></div>
+    </div>
+    <span id="registration-loader-copy"></span>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@dotlottie/player-component@2.7.12/dist/dotlottie-player.mjs"></script>
+</body>
+</html>

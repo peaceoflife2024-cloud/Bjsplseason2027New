@@ -1,0 +1,33 @@
+export const config = {
+  eventDate: "2027-01-30T09:00:00",
+  venue: "कुरुंदवाड",
+  playerFee: Number(import.meta.env.VITE_PLAYER_FEE || 300),
+  ownerFee: Number(import.meta.env.VITE_OWNER_FEE || 7000),
+  upiId: import.meta.env.VITE_UPI_ID || "vrualase-7@okhdfcbank",
+  gpayNumber: import.meta.env.VITE_GPAY_NUMBER || "8888604215",
+  upiPayee: import.meta.env.VITE_UPI_PAYEE || "Abhishek Magdum",
+  sheetsUrl: import.meta.env.VITE_SHEETS_URL || ""
+};
+
+export const winners = [
+  { n: "ARIHANT SOLAR", nMr: "ARIHANT SOLAR", t: "Winning team", tMr: "विजेता संघ", y: "Season 1 • 2026", yMr: "सीझन १ • २०२६", photo: "/images/winners/season-1-champions-arihant-solar.jpg", alt: "Arihant Solar, Season 1 champions" },
+  { n: "PRAKASH PAINTS COLOUR KINGS", nMr: "PRAKASH PAINTS COLOUR KINGS", t: "Runner-up team", tMr: "उपविजेता संघ", y: "Season 1 • 2026", yMr: "सीझन १ • २०२६", photo: "/images/winners/season-1-runners-up-prakash-paints.jpg", alt: "Season 1 runners-up" },
+  { n: "Akshay Alase", nMr: "Akshay Alase", t: "Man of the Tournament", tMr: "मॅन ऑफ द टूर्नामेंट", y: "Season 1 • 2026", yMr: "सीझन १ • २०२६", photo: "/images/winners/season-1-player-of-tournament-akshay-alase.jpg", alt: "Man of the Tournament" },
+  { n: "Vikrant Patil", nMr: "Vikrant Patil", t: "Best Bowler", tMr: "सर्वोत्तम गोलंदाज", y: "Season 1 • 2026", yMr: "सीझन १ • २०२६", photo: "/images/winners/season-1-best-bowler-vikrant-patil.jpg", alt: "Best Bowler" }
+];
+
+export const seasonTeams = Array.from({ length: 10 }, (_, index) => ({
+  number: String(index + 1).padStart(2, "0"),
+  name: "",
+  owners: [],
+  logo: ""
+}));
+
+export const sponsors = [
+  { tier: "auctionPartner", mark: "01", name: "Tara Restaurant & Lawns", nameMr: "Tara Restaurant & Lawns", business: "Restaurant & lawns", businessMr: "रेस्टॉरंट आणि लॉन्स", logo: "/images/sponsors/tara-restaurant-lawns-logo.jpg", logoAlt: "Tara Restaurant & Lawns logo", partnerLabel: "auctionPartner" },
+  { tier: "titleSponsor", mark: "02", name: "Your business could be here", nameMr: "तुमचा व्यवसाय येथे असू शकतो", business: "Partner with BJS Premier League and showcase your business.", businessMr: "BJS Premier League सोबत सहभागी होऊन आपल्या व्यवसायाची ओळख वाढवा.", opportunity: true },
+  { tier: "associateSponsor", mark: "03", name: "Your business could be here", nameMr: "तुमचा व्यवसाय येथे असू शकतो", business: "Partner with BJS Premier League and showcase your business.", businessMr: "BJS Premier League सोबत सहभागी होऊन आपल्या व्यवसायाची ओळख वाढवा.", opportunity: true },
+  { tier: "supportPartner", mark: "04", name: "Your business could be here", nameMr: "तुमचा व्यवसाय येथे असू शकतो", business: "Partner with BJS Premier League and showcase your business.", businessMr: "BJS Premier League सोबत सहभागी होऊन आपल्या व्यवसायाची ओळख वाढवा.", opportunity: true },
+  { tier: "supportPartner", mark: "05", name: "Your business could be here", nameMr: "तुमचा व्यवसाय येथे असू शकतो", business: "Partner with BJS Premier League and showcase your business.", businessMr: "BJS Premier League सोबत सहभागी होऊन आपल्या व्यवसायाची ओळख वाढवा.", opportunity: true },
+  { tier: "supportPartner", mark: "06", name: "Your business could be here", nameMr: "तुमचा व्यवसाय येथे असू शकतो", business: "Partner with BJS Premier League and showcase your business.", businessMr: "BJS Premier League सोबत सहभागी होऊन आपल्या व्यवसायाची ओळख वाढवा.", opportunity: true }
+];

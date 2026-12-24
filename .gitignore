@@ -1,0 +1,17 @@
+# Local development and editor artifacts
+.vscode/
+.playwright-mcp/
+.DS_Store
+Thumbs.db
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# Local preview captures and packaged export
+/aligned-mobile.png
+/compact-mobile-buttons.png
+/desktop-preview.png
+/mobile-preview.png
+/react-mobile-preview.png
+/bjs-premier-league-netlify.zip
