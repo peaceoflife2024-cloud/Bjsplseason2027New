@@ -219,12 +219,13 @@ function fileIdFromUpload(data, urlKey, idKey) {
 
 function validateSubmission(sheetName, data) {
   const required = sheetName === "players"
-    ? ["name", "whatsapp", "email", "dob", "role", "jersey", "paymentDone"]
+    ? ["name", "whatsapp", "dob", "role", "jersey", "paymentDone"]
     : ["name", "whatsapp", "email", "team", "paymentDone"];
   const missing = required.filter(key => !String(data[key] || "").trim());
   if (missing.length) throw new Error("Missing required fields: " + missing.join(", "));
   if (!/^\d{10}$/.test(String(data.whatsapp))) throw new Error("WhatsApp number must be exactly 10 digits.");
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(data.email))) throw new Error("Enter a valid email address.");
+  data.email = String(data.email || "").trim();
+  if (data.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) throw new Error("Enter a valid email address.");
   if (String(data.paymentDone).toLowerCase() !== "yes") {
     throw new Error("Payment must be completed before registration.");
   }
@@ -252,10 +253,10 @@ function validateUniquePlayer(data, id) {
   const whatsapp = String(data.whatsapp || "");
   const existing = ["players", "owners"].some(name => rowsFor(name).find(row =>
     String(row.data.id) !== String(id) &&
-    (String(row.data.email || "").trim().toLowerCase() === email ||
+    ((email && String(row.data.email || "").trim().toLowerCase() === email) ||
       String(row.data.whatsapp || "") === whatsapp)
   ));
-  if (existing) throw new Error("A player registration already exists for this email or WhatsApp number.");
+  if (existing) throw new Error("A registration already exists for this email or WhatsApp number.");
 }
 
 function validateUniqueOwner(data, id) {
@@ -272,12 +273,13 @@ function validateUniqueOwner(data, id) {
 function findExistingRegistration(sheetName, email, whatsapp) {
   const normalizedEmail = String(email || "").trim().toLowerCase();
   const normalizedWhatsapp = String(whatsapp || "").replace(/\D/g, "");
-  if (!normalizedEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)) return null;
-  if (!/^\d{10}$/.test(normalizedWhatsapp)) return null;
+  const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail);
+  const validWhatsapp = /^\d{10}$/.test(normalizedWhatsapp);
+  if (!validEmail && !validWhatsapp) return null;
   for (const name of ["players", "owners"]) {
     const existing = rowsFor(name).find(row =>
-      String(row.data.email || "").trim().toLowerCase() === normalizedEmail ||
-      String(row.data.whatsapp || "").replace(/\D/g, "") === normalizedWhatsapp
+      (validEmail && String(row.data.email || "").trim().toLowerCase() === normalizedEmail) ||
+      (validWhatsapp && String(row.data.whatsapp || "").replace(/\D/g, "") === normalizedWhatsapp)
     );
     if (existing) return existing;
   }
@@ -329,6 +331,7 @@ function sendRegistrationConfirmation(sheetName, rowNumber, data) {
 }
 
 function queueConfirmationEmail(sheetName, rowNumber, data) {
+  if (!String(data.email || "").trim()) return false;
   try {
     const cache = CacheService.getScriptCache();
     const queueKey = "confirmation_email_queue";
@@ -386,6 +389,34 @@ function doPost(event) {
   let lockAcquired = false;
   try {
     const request = JSON.parse(event.postData.contents);
+    if (request.action === "adminUpdatePlayerDetails") {
+      adminRequired(request);
+      updatePlayerDetails(request.id, request.fields);
+      return json({ ok: true });
+    }
+    if (request.action === "adminUpdateOwnerDetails") {
+      adminRequired(request);
+      const owner = rowsFor("owners").find(row => String(row.data.id) === String(request.id));
+      if (!owner) throw new Error("Owner application not found.");
+      const oldLogoId = fileIdFromUpload(owner.data, "teamLogoUrl", "teamLogoFileId");
+      let uploadedLogo = null;
+      if (request.teamLogo) {
+        uploadedLogo = storeImage(request.teamLogo, "Team logo");
+        createdFiles.push(uploadedLogo.id);
+      }
+      if ((!request.fields || !Object.keys(request.fields).length) && !uploadedLogo) {
+        throw new Error("No owner details were provided.");
+      }
+      updateOwnerDetails(request.id, request.fields || {}, uploadedLogo ? uploadedLogo.url : "");
+      if (uploadedLogo && oldLogoId && oldLogoId !== uploadedLogo.id && !isRegistrationAsset(oldLogoId)) {
+        try {
+          DriveApp.getFileById(oldLogoId).setTrashed(true);
+        } catch (error) {
+          console.error("Could not remove the replaced team logo: " + error.message);
+        }
+      }
+      return json({ ok: true });
+    }
     const name = request.sheet;
     if (name !== "players" && name !== "owners") throw new Error("Unknown registration type.");
     const paymentIssues = paymentConfigurationIssues();
@@ -414,14 +445,18 @@ function doPost(event) {
       ? rowsFor(name).find(row => String(row.data.id) === cachedId)
       : null;
     if (existing) {
-      if (String(existing.data.email || "").trim().toLowerCase() !== String(data.email).trim().toLowerCase()) {
+      const emailChanged = data.email &&
+        String(existing.data.email || "").trim().toLowerCase() !== String(data.email).trim().toLowerCase();
+      const whatsappChanged =
+        String(existing.data.whatsapp || "") !== String(data.whatsapp || "");
+      if (emailChanged || whatsappChanged) {
         throw new Error("Registration request was already used. Refresh the page and submit again.");
       }
       lock.releaseLock();
       lockAcquired = false;
       if (String(existing.data.confirmationEmailSent).toLowerCase() !== "true") {
-        queueConfirmationEmail(name, existing.rowNumber, existing.data);
-        return json({ ok: true, id: existing.data.id, emailQueued: true });
+        const emailQueued = queueConfirmationEmail(name, existing.rowNumber, existing.data);
+        return json({ ok: true, id: existing.data.id, emailQueued: emailQueued });
       }
       return json({ ok: true, id: existing.data.id, emailSent: true });
     }
@@ -656,24 +691,16 @@ function doGet(event) {
       adminRequired(params);
       const teamName = String(params.teamName || "").trim();
       if (!teamName) throw new Error("Team name is required.");
-      const owner = rowsFor("owners").find(row => String(row.data.id) === String(params.id));
-      if (!owner) throw new Error("Owner application not found.");
-      const oldTeamName = String(owner.data.team || "").trim();
-      const ownerEmail = String(owner.data.email || "").trim().toLowerCase();
-      rowsFor("players").forEach(row => {
-        if (String(row.data.assignedTeam || "").trim() === oldTeamName ||
-            String(row.data.assignedOwnerEmail || "").trim().toLowerCase() === ownerEmail) {
-          setCell("players", row.rowNumber, "assignedTeam", teamName);
-          setCell("players", row.rowNumber, "assignedOwnerEmail", ownerEmail);
-        }
-      });
-      updateRow("owners", params.id, { team: teamName });
+      updateOwnerDetails(params.id, { team: teamName });
       return json({ ok: true });
     }
 
     if (params.action === "playerRequestCode") {
       const player = findPlayerByIdentifier(params.identifier);
       if (!player) return json({ ok: true });
+      if (!String(player.data.email || "").trim()) {
+        throw new Error("No email is saved for this player. Contact the committee for sign-in help.");
+      }
       const playerId = String(player.data.id);
       const cache = CacheService.getScriptCache();
       const requestKey = "player_otp_requests:" + playerId;
@@ -842,6 +869,66 @@ function updateRow(sheetName, id, updates) {
   if (!row) throw new Error("Registration not found.");
   const sheet = sheetFor(sheetName, headersFor(sheetName));
   Object.keys(updates).forEach(key => setCell(sheetName, row.rowNumber, key, updates[key]));
+}
+
+function updatePlayerDetails(id, fields) {
+  if (!fields || typeof fields !== "object" || Array.isArray(fields)) throw new Error("Invalid player details.");
+  const allowed = ["name", "jersey", "jerseyName"];
+  if (Object.keys(fields).some(key => allowed.indexOf(key) === -1)) throw new Error("Invalid player field.");
+  const updates = {};
+  if (Object.prototype.hasOwnProperty.call(fields, "name")) {
+    updates.name = String(fields.name || "").trim();
+    if (!updates.name || updates.name.length > 100) throw new Error("Player name must be 1 to 100 characters.");
+  }
+  if (Object.prototype.hasOwnProperty.call(fields, "jersey")) {
+    updates.jersey = String(fields.jersey || "").trim();
+    if (["34", "36", "38", "40", "42", "44", "46", "48"].indexOf(updates.jersey) === -1) {
+      throw new Error("Select a valid jersey size.");
+    }
+  }
+  if (Object.prototype.hasOwnProperty.call(fields, "jerseyName")) {
+    updates.jerseyName = String(fields.jerseyName || "").trim();
+    if (updates.jerseyName.length > 40) throw new Error("Jersey name must be 40 characters or fewer.");
+  }
+  if (!Object.keys(updates).length) throw new Error("No player details were provided.");
+  updateRow("players", id, updates);
+}
+
+function updateOwnerDetails(id, fields, teamLogoUrl) {
+  if (!fields || typeof fields !== "object" || Array.isArray(fields)) throw new Error("Invalid owner details.");
+  const allowed = ["name", "coOwnerName", "team"];
+  if (Object.keys(fields).some(key => allowed.indexOf(key) === -1)) throw new Error("Invalid owner field.");
+  const owner = rowsFor("owners").find(row => String(row.data.id) === String(id));
+  if (!owner) throw new Error("Owner application not found.");
+  const updates = {};
+  if (Object.prototype.hasOwnProperty.call(fields, "name")) {
+    updates.name = String(fields.name || "").trim();
+    if (!updates.name || updates.name.length > 100) throw new Error("Owner name must be 1 to 100 characters.");
+  }
+  if (Object.prototype.hasOwnProperty.call(fields, "coOwnerName")) {
+    updates.coOwnerName = String(fields.coOwnerName || "").trim();
+    if (updates.coOwnerName.length > 100) throw new Error("Second owner name must be 100 characters or fewer.");
+  }
+  if (Object.prototype.hasOwnProperty.call(fields, "team")) {
+    updates.team = String(fields.team || "").trim();
+    if (!updates.team || updates.team.length > 100) throw new Error("Team name must be 1 to 100 characters.");
+  }
+  if (teamLogoUrl) updates.teamLogoUrl = teamLogoUrl;
+  if (!Object.keys(updates).length) throw new Error("No owner details were provided.");
+
+  const oldTeamName = String(owner.data.team || "").trim();
+  const ownerEmail = String(owner.data.email || "").trim().toLowerCase();
+  const newTeamName = updates.team || oldTeamName;
+  if (newTeamName !== oldTeamName) {
+    rowsFor("players").forEach(row => {
+      if (String(row.data.assignedTeam || "").trim() === oldTeamName ||
+          String(row.data.assignedOwnerEmail || "").trim().toLowerCase() === ownerEmail) {
+        setCell("players", row.rowNumber, "assignedTeam", newTeamName);
+        setCell("players", row.rowNumber, "assignedOwnerEmail", ownerEmail);
+      }
+    });
+  }
+  updateRow("owners", id, updates);
 }
 
 function isRegistrationAsset(fileId) {

@@ -21,7 +21,7 @@ Copy-Item .env.example .env
 npm run dev
 ```
 
-Set `VITE_SHEETS_URL` in `frontend/.env` to the deployed Apps Script `/exec` URL.
+The frontend includes the current public Apps Script `/exec` URL by default. To use a different backend, set `VITE_SHEETS_URL` in `frontend/.env`.
 
 Build the production frontend:
 
@@ -52,7 +52,7 @@ The root `netlify.toml` configures Netlify to build the Vite app in `frontend/`,
    ```
 
 3. In Netlify, choose **Add new site → Import an existing project**, connect GitHub, and select that repository. Netlify will use `netlify.toml` for the build settings.
-4. Before deploying, add `VITE_SHEETS_URL` in the Netlify site's environment variables. Set it to the deployed Google Apps Script Web App URL ending in `/exec`; without it, registrations and admin data cannot reach the backend.
+4. No Netlify environment variable is required for the configured backend. If you use a different Apps Script deployment, add `VITE_SHEETS_URL` to the Netlify site's environment variables and redeploy.
 5. After the first push, future deployments happen automatically when you run:
 
    ```powershell
