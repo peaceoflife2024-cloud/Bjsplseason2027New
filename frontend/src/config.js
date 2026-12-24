@@ -16,12 +16,18 @@ export const winners = [
   { n: "Vikrant Patil", nMr: "Vikrant Patil", t: "Best Bowler", tMr: "सर्वोत्तम गोलंदाज", y: "Season 1 • 2026", yMr: "सीझन १ • २०२६", photo: "/images/winners/season-1-best-bowler-vikrant-patil.jpg", alt: "Best Bowler" }
 ];
 
-export const seasonTeams = Array.from({ length: 10 }, (_, index) => ({
-  number: String(index + 1).padStart(2, "0"),
-  name: "",
-  owners: [],
-  logo: ""
-}));
+const teamFallbacks = {
+  "01": { name: "Arihant Solar", owners: ["Mr. Niraj Patil"], logo: "/images/teams/team-01-logo.jpg" },
+  "02": { name: "Prakash Paint's", owners: ["Mr. Prashant Pattekari"], logo: "/images/teams/team-02-logo.jpeg" },
+  "03": { name: "Chinchwade Indian's", owners: ["Mr. Bhimrao Chinchwade"], logo: "/images/teams/team-03-logo.jpg" },
+  "05": { name: "Abhay Icecream", owners: ["Mr. Sammed Nitave"], logo: "/images/teams/team-05-logo.jpg" },
+  "08": { name: "Olympus Academy", owners: ["Mr. Abhinandan Chinchwade"], logo: "/images/teams/team-08-logo.png" }
+};
+
+export const seasonTeams = Array.from({ length: 10 }, (_, index) => {
+  const number = String(index + 1).padStart(2, "0");
+  return { number, ...(teamFallbacks[number] || { name: "", owners: [], logo: "" }) };
+});
 
 export const sponsors = [
   { tier: "auctionPartner", mark: "01", name: "Tara Restaurant & Lawns", nameMr: "Tara Restaurant & Lawns", business: "Restaurant & lawns", businessMr: "रेस्टॉरंट आणि लॉन्स", logo: "/images/sponsors/tara-restaurant-lawns-logo.jpg", logoAlt: "Tara Restaurant & Lawns logo", partnerLabel: "auctionPartner" },

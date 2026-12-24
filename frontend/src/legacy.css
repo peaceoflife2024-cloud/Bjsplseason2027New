@@ -76,8 +76,8 @@ button,input,select,textarea{font:inherit}
 .win .ph{aspect-ratio:1/1}
 .team-owner-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
 .team-owner-card{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
-.team-owner-logo{width:100%;aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden;margin-bottom:4px;border:1px dashed var(--line);border-radius:11px;background:var(--surface-soft)}
-.team-owner-logo img{width:100%;height:100%;object-fit:contain}
+.team-owner-logo{position:relative;width:100%;aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden;margin-bottom:4px;border:1px dashed var(--line);border-radius:11px;background:var(--surface-soft)}
+.team-owner-logo img{position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);object-fit:contain}
 .team-logo-placeholder{display:flex;flex-direction:column;align-items:center;gap:5px;color:var(--green)}
 .team-logo-placeholder strong{font-size:30px;font-weight:900;letter-spacing:.08em}
 .team-logo-placeholder small{font-size:10px;font-weight:700}

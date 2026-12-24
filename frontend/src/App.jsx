@@ -446,7 +446,11 @@ function App() {
         if(!Array.isArray(result.teams)||result.teams.length!==10)throw new Error("The public team list is incomplete.");
         let logoFailed=false;
         const loadedTeams=await Promise.all(result.teams.map(async team=>{
-          let logo="";
+          const number=String(team.number||team.teamNumber||"").padStart(2,"0");
+          const fallback=seasonTeams.find(item=>item.number===number);
+          const owners=Array.isArray(team.owners)?team.owners:[];
+          const hasBackendDetails=!!String(team.name||"").trim()||owners.length>0||!!team.hasLogo;
+          let logo=!hasBackendDetails&&fallback?fallback.logo:"";
           if(team.hasLogo){
             try{
               const assetUrl=new URL(config.sheetsUrl);
@@ -462,9 +466,9 @@ function App() {
             }
           }
           return {
-            number:String(team.number||"").padStart(2,"0"),
-            name:String(team.name||""),
-            owners:Array.isArray(team.owners)?team.owners:[],
+            number,
+            name:String(team.name||(!hasBackendDetails&&fallback?fallback.name:"")),
+            owners:owners.length?owners:(!hasBackendDetails&&fallback?fallback.owners:[]),
             logo
           };
         }));
