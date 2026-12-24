@@ -8,13 +8,14 @@ const COPY = {
     heroTitle:<>एकत्र खेळूया.<br /><span>एकत्र जल्लोष करूया.</span></>,
     heroCopy:"जैन समाजातील खेळाडू, एक खेळपट्टी आणि अविस्मरणीय क्षण. तुमची जागा आजच निश्चित करा.",
     playerRegister:"खेळाडू म्हणून नोंदणी",exploreLeague:"लीग एक्सप्लोर करा",communityNote:"खेळा. नाती जोडा. जल्लोष करा.",
-    registerKicker:"नोंदणी",registerTitle:<>तुमचा <span>सीझन सुरू करा.</span></>,registerSub:"खेळाडू म्हणून नोंदणी करा किंवा संघमालक म्हणून सहभागी व्हा.",
-    playerTab:"🏏 खेळाडू",ownerTab:"♟ संघमालक",playerFormTitle:"खेळाडू नोंदणी",ownerFormTitle:"संघमालक नोंदणी",
+    registerKicker:"नोंदणी",registerTitle:<>तुमचा <span>सीझन सुरू करा.</span></>,registerSub:"खेळाडू नोंदणी सुरू आहे. संघमालकांची नोंदणी पूर्ण झाली आहे; विद्यमान मालक लॉगिन लिलावानंतर सुरू होईल.",
+    playerTab:"🏏 खेळाडू",ownerTab:"♟ मालक लॉगिन",playerFormTitle:"खेळाडू नोंदणी",ownerFormTitle:"माझा संघ डॅशबोर्ड",
+    ownerRegistrationClosed:"संघमालकांची नोंदणी पूर्ण झाली आहे. नवीन संघमालक नोंदणी सध्या स्वीकारली जात नाही.",
     requiredHint:"तारांकित (*) माहिती आवश्यक आहे.",submitPlayer:"नोंदणी सादर करा",submitOwner:"सादर करा",
     aboutKicker:"लीगची ओळख",aboutTitle:<>खेळापलीकडचं <span>नातं.</span></>,aboutSub:"क्रिकेट. संस्कृती. समाज.",
     aboutCopy:"जैन संघटनेतर्फे आयोजित ही स्पर्धा तरुणांमध्ये क्रीडा संस्कृती वाढवते आणि प्रतिभावान खेळाडूंना व्यासपीठ देते.",
     journeyKicker:"कसा असेल प्रवास?",journeyTitle:<>पहिल्या नोंदणीपासून<br /><span>चषकापर्यंत.</span></>,journeySub:"सीझनमधील प्रत्येक टप्पा, स्पष्ट आणि रोमांचक.",
-    stepOne:"नोंदणी",stepOneCopy:"खेळाडू आणि संघमालक आपली नोंदणी करतात.",stepTwo:"संघमालक निश्चिती",stepTwoCopy:"नोंदणीनुसार समिती संघमालकांची माहिती पडताळते.",
+    stepOne:"नोंदणी",stepOneCopy:"खेळाडू नोंदणी करतात आणि १० संघमालक निश्चित केले जातात.",stepTwo:"संघमालक निश्चिती",stepTwoCopy:"समिती संघमालकांची माहिती पडताळते.",
     stepThree:"खेळाडू ऑक्शन",stepThreeCopy:"ऑक्शनमध्ये संघासाठी खेळाडूंची निवड होते.",stepFour:"लीग सामने",stepFourCopy:"टर्फवर ओव्हर-मर्यादित सामन्यांचा थरार.",
     stepFive:"फायनल आणि गौरव",stepFiveCopy:"उपांत्य, अंतिम सामना आणि पुरस्कार सोहळा.",
     partnersKicker:"आमचे भागीदार",partnersTitle:<>चांगल्या खेळाला <span>चांगली साथ.</span></>,partnersSub:"आमच्या यशात सहभागी होणाऱ्या भागीदारांचे स्वागत.",auctionPartner:"लिलाव भागीदार",sponsorshipAvailable:"प्रायोजकत्वाची संधी",sponsorEnquiry:"प्रायोजकत्वासाठी संपर्क साधा",sponsorInvitation:"BJS Premier League सोबत सहभागी होऊन आपल्या व्यवसायाची ओळख वाढवा.",yourBusinessHere:"तुमचा व्यवसाय येथे असू शकतो",yourBrandHere:"तुमचा ब्रँड येथे",
@@ -33,13 +34,14 @@ const COPY = {
     heroTitle:<>Play Together.<br /><span>Celebrate Together.</span></>,
     heroCopy:"Jain community. One pitch. Unforgettable moments. Make your place in the league today.",
     playerRegister:"Register as a player",exploreLeague:"Explore the league",communityNote:"Play. Connect. Celebrate.",
-    registerKicker:"Registration",registerTitle:<>Make this <span>your season.</span></>,registerSub:"Sign up as a player or join the league as a team owner.",
-    playerTab:"🏏 Player",ownerTab:"♟ Team owner",playerFormTitle:"Player registration",ownerFormTitle:"Team owner registration",
+    registerKicker:"REGISTRATION",registerTitle:<>Make this <span>your season.</span></>,registerSub:"Player registration is open. Team owner registration is complete; existing owner login will be available after the auction.",
+    playerTab:"🏏 Player",ownerTab:"♟ Owner login",playerFormTitle:"Player registration",ownerFormTitle:"My team dashboard",
+    ownerRegistrationClosed:"Team owner registration is complete. New team owner applications are no longer being accepted.",
     requiredHint:"Fields marked with (*) are required.",submitPlayer:"Submit registration",submitOwner:"Submit",
     aboutKicker:"THE LEAGUE",aboutTitle:<>A cricket weekend in Kurundwad.<br /><span>Our community, on the pitch.</span></>,aboutSub:"Cricket. Culture. Community.",
     aboutCopy:"BJS Premier League brings players and team owners together in Kurundwad for Season 2. Register, meet your team, and take your place in the local cricket weekend.",
     journeyKicker:"YOUR SEASON, STEP BY STEP",journeyTitle:<>From first registration<br /><span>to the trophy.</span></>,journeySub:"Every stage of the season, made clear and exciting.",
-    stepOne:"Registration",stepOneCopy:"Players and team owners sign up for the season.",stepTwo:"Owner selection",stepTwoCopy:"The committee reviews owner registrations and confirms selections.",
+    stepOne:"Registration",stepOneCopy:"Players register, and the 10 team owners are finalized.",stepTwo:"Owner selection",stepTwoCopy:"The committee reviews and confirms team owner details.",
     stepThree:"Player auction",stepThreeCopy:"Players are selected for their teams through the auction.",stepFour:"League matches",stepFourCopy:"Limited-over cricket, played on turf.",
     stepFive:"Finals & celebration",stepFiveCopy:"Semi-finals, the grand final and the awards ceremony.",
     partnersKicker:"OUR PARTNERS",partnersTitle:<>Great cricket deserves <span>great partners.</span></>,partnersSub:"We welcome partners who want to be part of the league.",auctionPartner:"Auction Partner",sponsorshipAvailable:"Sponsorship opportunity",sponsorEnquiry:"Enquire about sponsoring",sponsorInvitation:"Partner with BJS Premier League and showcase your business.",yourBusinessHere:"Your business could be here",yourBrandHere:"YOUR BRAND HERE",
@@ -88,18 +90,15 @@ const TEAM_COPY = {
   }
 };
 
+const PLAYER_REGISTRATION_LIMIT = 80;
+const PLAYER_REGISTRATION_DEADLINE = new Date("2027-01-03T23:59:59+05:30");
+
 const PLAYER_FIELDS_EN = [
   ["name","Full name","text",true],["whatsapp","WhatsApp number","tel",true],["email","Email (optional)","email",false],
-  ["dob","Date of birth","date",true],["role","Playing role",["Batter","Bowler","All-rounder","Wicketkeeper"],true],
+  ["age","Age (years)","number",true],["role","Playing role",["Batter","Bowler","All-rounder","Wicketkeeper"],true],
   ["jersey","Jersey size",["34","36","38","40","42","44","46","48"],true],["jerseyName","Preferred name on jersey/kit (optional)","text",false],
   ["photo","Player photo","file",true],["paymentProof","Payment screenshot","file",true],["paymentDone","Payment completed?",["Yes","No"],true]
 ];
-const OWNER_FIELDS = [
-  ["name","Owner name","text",true],["whatsapp","WhatsApp number","tel",true],["email","Email","email",true],
-  ["coOwnerName","Second owner name (optional)","text",false],["biz","Business / firm (optional)","text",false],["team","Team name","text",true],["teamLogo","Team logo (optional)","file",false],["photo","Owner photo","file",true],
-  ["paymentProof","Payment screenshot","file",true],["paymentDone","Payment completed?",["Yes","No"],true],["notes","Message","area",false]
-];
-
 function filePayload(file) {
   return new Promise((resolve,reject)=>{
     const reader=new FileReader();
@@ -117,6 +116,67 @@ async function fetchWithTimeout(url, options={}, timeoutMs=25000) {
   }finally{
     clearTimeout(timeout);
   }
+}
+
+function createBrowserVisitorId() {
+  const cryptoApi=window.crypto;
+  if(cryptoApi.randomUUID)return cryptoApi.randomUUID();
+  if(!cryptoApi.getRandomValues)throw new Error("Secure random IDs are not supported in this browser.");
+  const bytes=new Uint8Array(16);
+  cryptoApi.getRandomValues(bytes);
+  bytes[6]=(bytes[6]&15)|64;
+  bytes[8]=(bytes[8]&63)|128;
+  const hex=Array.from(bytes,byte=>byte.toString(16).padStart(2,"0")).join("");
+  return `${hex.slice(0,8)}-${hex.slice(8,12)}-${hex.slice(12,16)}-${hex.slice(16,20)}-${hex.slice(20)}`;
+}
+
+function getBrowserVisitorId() {
+  const storageKey="bjs-visitor-id-v1";
+  const id=window.localStorage.getItem(storageKey);
+  if(id&&/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id))return id;
+  const newId=createBrowserVisitorId();
+  window.localStorage.setItem(storageKey,newId);
+  return newId;
+}
+
+function VisitorCounter({language}) {
+  const [count,setCount]=useState(null);
+  const [failed,setFailed]=useState(false);
+  const [localPreview,setLocalPreview]=useState(false);
+  useEffect(()=>{
+    let cancelled=false;
+    (async()=>{
+      try{
+        if(["localhost","127.0.0.1","::1"].includes(window.location.hostname)){
+          if(!cancelled)setLocalPreview(true);
+          return;
+        }
+        if(!config.sheetsUrl)throw new Error("Backend is not configured.");
+        const visitorId=getBrowserVisitorId();
+        const response=await fetchWithTimeout(config.sheetsUrl,{
+          method:"POST",
+          headers:{"Content-Type":"text/plain;charset=utf-8"},
+          body:JSON.stringify({action:"recordUniqueVisitor",visitorId})
+        });
+        const result=await response.json();
+        if(result.error)throw new Error(result.error);
+        if(!result.ok||!Number.isSafeInteger(result.count)||result.count<1)throw new Error("Visitor count response was invalid.");
+        if(!cancelled)setCount(result.count);
+      }catch(error){
+        console.error("Could not record or load the visitor count.",error);
+        if(!cancelled)setFailed(true);
+      }
+    })();
+    return()=>{cancelled=true;};
+  },[]);
+  const label=language==="mr"?"एकूण अभ्यागत":"Visitors";
+  const detail=language==="mr"
+    ?"या काउंटरमध्ये प्रत्येक ब्राउझर एकदाच मोजला जातो."
+    :"Approximate unique browsers since tracking began; repeat visits on the same browser are not counted again.";
+  const value=localPreview
+    ? (language==="mr"?"फक्त थेट साइटवर":"live site only")
+    : count===null?(failed?(language==="mr"?"उपलब्ध नाही":"unavailable"):"…"):count.toLocaleString(language==="mr"?"mr-IN":"en-IN");
+  return <p className="site-visitor-counter" title={detail} aria-live="polite">{label}: {value}</p>;
 }
 
 async function compressImage(file) {
@@ -159,6 +219,35 @@ function Countdown({language="en"}) {
   return <div className="cd">{parts.map(part=><div key={part.label}><b>{part.value}</b><small>{part.label}</small></div>)}</div>;
 }
 
+function PlayerRegistrationCountdown({language,status,now}) {
+  const remaining=Math.max(0,PLAYER_REGISTRATION_DEADLINE.getTime()-now);
+  const closedByDeadline=remaining===0;
+  const closedByLimit=!!status&&status.count>=PLAYER_REGISTRATION_LIMIT;
+  const isClosed=closedByDeadline||closedByLimit||status?.open===false;
+  const parts=[
+    [Math.floor(remaining/86400000),language==="mr"?"दिवस":"Days"],
+    [Math.floor((remaining%86400000)/3600000),language==="mr"?"तास":"Hours"],
+    [Math.floor((remaining%3600000)/60000),language==="mr"?"मिनिटे":"Mins"],
+    [Math.floor((remaining%60000)/1000),language==="mr"?"सेकंद":"Secs"]
+  ];
+  const summary=language==="mr"
+    ? "३ जानेवारी २०२७ पर्यंत किंवा पहिल्या ८० खेळाडूंपर्यंत नोंदणी सुरू — जे आधी होईल."
+    : "Register by 3 Jan 2027 or until the first 80 players register — whichever comes first.";
+  const closedMessage=closedByLimit
+    ? (language==="mr"?"पहिल्या ८० खेळाडूंची नोंदणी पूर्ण झाली आहे.":"The first 80 player registrations are complete.")
+    : (language==="mr"?"खेळाडू नोंदणीची अंतिम तारीख संपली आहे.":"The player registration deadline has passed.");
+  return <aside className={`player-registration-countdown${isClosed?" is-closed":""}`} aria-live="polite">
+    <div className="player-registration-countdown-copy">
+      <strong>{isClosed?closedMessage:(language==="mr"?"खेळाडू नोंदणीची अंतिम मुदत":"Player registration closes soon")}</strong>
+      <span>{summary}</span>
+      {status&&<span>{language==="mr"
+        ? `नोंदणी: ${Math.min(status.count,PLAYER_REGISTRATION_LIMIT)} / ${PLAYER_REGISTRATION_LIMIT} • उपलब्ध जागा: ${Math.max(0,PLAYER_REGISTRATION_LIMIT-status.count)}`
+        : `Registered: ${Math.min(status.count,PLAYER_REGISTRATION_LIMIT)} / ${PLAYER_REGISTRATION_LIMIT} • Spots left: ${Math.max(0,PLAYER_REGISTRATION_LIMIT-status.count)}`}</span>}
+    </div>
+    {!isClosed&&<div className="player-registration-countdown-clock" aria-label="Time remaining to register">{parts.map(([value,label])=><div key={label}><b>{String(value).padStart(2,"0")}</b><small>{label}</small></div>)}</div>}
+  </aside>;
+}
+
 function Brand({footer=false}) {
   return <a className={footer?"footer-brand":"brand"} href="#home">
     <img className="brand-logo" src="/images/brand/bjs-premier-league-logo.png" alt="BJS Premier League, Kurundwad Season 2, 2027" />
@@ -166,14 +255,12 @@ function Brand({footer=false}) {
   </a>;
 }
 
-function RegistrationForm({kind,language}) {
-  const fields=kind==="player"
+function RegistrationForm({kind,language,playerRegistrationOpen=true,ownerLoginEnabled=false}) {
+  const fields=kind==="player"&&playerRegistrationOpen
     ? (language==="mr"
-      ? [["name","पूर्ण नाव","text",true],["whatsapp","WhatsApp नंबर","tel",true],["email","ईमेल (ऐच्छिक)","email",false],["dob","जन्मतारीख","date",true],["role","खेळण्याची भूमिका",["फलंदाज","गोलंदाज","अष्टपैलू","यष्टीरक्षक"],true],["jersey","जर्सी साइज",["34","36","38","40","42","44","46","48"],true],["jerseyName","जर्सी/किटवर छापायचे नाव (ऐच्छिक)","text",false],["photo","खेळाडूचा फोटो","file",true],["paymentProof","पेमेंटचा स्क्रीनशॉट","file",true],["paymentDone","पेमेंट पूर्ण केले आहे का?",["होय","नाही"],true]]
+      ? [["name","पूर्ण नाव","text",true],["whatsapp","WhatsApp नंबर","tel",true],["email","ईमेल (ऐच्छिक)","email",false],["age","वय (वर्षे)","number",true],["role","खेळण्याची भूमिका",["फलंदाज","गोलंदाज","अष्टपैलू","यष्टीरक्षक"],true],["jersey","जर्सी साइज",["34","36","38","40","42","44","46","48"],true],["jerseyName","जर्सी/किटवर छापायचे नाव (ऐच्छिक)","text",false],["photo","खेळाडूचा फोटो","file",true],["paymentProof","पेमेंटचा स्क्रीनशॉट","file",true],["paymentDone","पेमेंट पूर्ण केले आहे का?",["होय","नाही"],true]]
       : PLAYER_FIELDS_EN)
-    : (language==="mr"
-      ? [["name","मालकाचे नाव","text",true],["coOwnerName","दुसऱ्या मालकाचे नाव (ऐच्छिक)","text",false],["whatsapp","WhatsApp नंबर","tel",true],["email","ईमेल","email",true],["biz","व्यवसाय / फर्म (ऐच्छिक)","text",false],["team","संघाचे नाव","text",true],["teamLogo","संघाचा लोगो (ऐच्छिक)","file",false],["photo","मालकाचा फोटो","file",true],["paymentProof","पेमेंटचा स्क्रीनशॉट","file",true],["paymentDone","पेमेंट पूर्ण केले आहे का?",["होय","नाही"],true],["notes","संदेश","area",false]]
-      : OWNER_FIELDS);
+    : [];
   const [values,setValues]=useState({});
   const [message,setMessage]=useState("");
   const [loading,setLoading]=useState(false);
@@ -186,27 +273,6 @@ function RegistrationForm({kind,language}) {
   const [ownerToken,setOwnerToken]=useState("");
   const [ownerData,setOwnerData]=useState(null);
   const storageKey=`bjs-registration-${kind}`;
-
-  const toLocalIsoDate=()=>{
-    const now=new Date();
-    return `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-${String(now.getDate()).padStart(2,"0")}`;
-  };
-
-  const dobFromIso=(iso)=>{
-    if(!/^\d{4}-\d{2}-\d{2}$/.test(iso||""))return "";
-    const [year,month,day]=iso.split("-");
-    return `${day}/${month}/${year}`;
-  };
-
-  const openDobCalendar=()=>{
-    const picker=document.getElementById(`${kind}_dob_calendar`);
-    if(!picker)return;
-    if(typeof picker.showPicker==="function"){
-      try{picker.showPicker();return;}catch{}
-    }
-    picker.focus();
-    picker.click();
-  };
 
   useEffect(()=>{
     try{
@@ -250,6 +316,14 @@ function RegistrationForm({kind,language}) {
 
   async function submit(e){
     e.preventDefault();setMessage("");
+    if(kind==="player"&&!playerRegistrationOpen){
+      setMessage(language==="mr"?"खेळाडू नोंदणी बंद झाली आहे.":"Player registration is closed.");
+      return;
+    }
+    if(kind==="owner"){
+      setMessage(language==="mr"?COPY.mr.ownerRegistrationClosed:COPY.en.ownerRegistrationClosed);
+      return;
+    }
     if(existing){
       setMessage(language==="mr"?`तुमची नोंदणी आधीच सादर झाली आहे. अर्ज क्रमांक: ${existing}`:`Your registration is already submitted. Application reference: ${existing}`);
       return;
@@ -261,15 +335,9 @@ function RegistrationForm({kind,language}) {
     }
     if(!/^\d{10}$/.test(values.whatsapp||"")){setMessage(language==="mr"?"वैध १० अंकी WhatsApp क्रमांक टाका.":"Enter a valid 10-digit WhatsApp number.");return;}
     if(values.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email)){setMessage("Enter a valid email address.");return;}
-    if(values.dob){
-      const match=/^(\d{2})\/(\d{2})\/(\d{4})$/.exec(values.dob);
-      if(!match){setMessage(language==="mr"?"जन्मतारीख DD/MM/YYYY स्वरूपात टाका.":"Enter date of birth in DD/MM/YYYY format.");return;}
-      const day=Number(match[1]),month=Number(match[2]),year=Number(match[3]);
-      const dob=new Date(year,month-1,day);
-      const today=new Date();
-      today.setHours(23,59,59,999);
-      const valid=dob.getFullYear()===year&&dob.getMonth()===month-1&&dob.getDate()===day&&year>=1900&&dob<=today;
-      if(!valid){setMessage(language==="mr"?"वैध जन्मतारीख DD/MM/YYYY स्वरूपात टाका.":"Enter a valid date of birth in DD/MM/YYYY format.");return;}
+    const age=Number(values.age);
+    if(!/^[1-9]\d*$/.test(String(values.age||""))||!Number.isSafeInteger(age)){
+      setMessage(language==="mr"?"वय पूर्ण वर्षांमध्ये टाका.":"Enter age as a whole number of years.");return;
     }
     if(values.photo?.[0]&&(!["image/jpeg","image/png","image/webp"].includes(values.photo[0].type)||values.photo[0].size>3*1024*1024)){
       setMessage(language==="mr"?"फोटो JPG, PNG किंवा WebP स्वरूपात आणि 3 MB पेक्षा कमी असावा.":"Use a JPG, PNG or WebP image smaller than 3 MB.");return;
@@ -306,10 +374,6 @@ function RegistrationForm({kind,language}) {
         return;
       }
       const data={...values};delete data.photo;delete data.paymentProof;delete data.teamLogo;
-      if(data.dob){
-        const [day,month,year]=data.dob.split("/");
-        data.dob=`${year}-${month}-${day}`;
-      }
       data.paymentDone=["yes","होय"].includes(String(data.paymentDone||"").toLowerCase())?"yes":"no";
       if(language==="mr"&&data.role){
         data.role={"फलंदाज":"Batter","गोलंदाज":"Bowler","अष्टपैलू":"All-rounder","यष्टीरक्षक":"Wicketkeeper"}[data.role]||data.role;
@@ -336,21 +400,14 @@ function RegistrationForm({kind,language}) {
 
   return <form onSubmit={submit} className="fg">
     {existing&&<div className="existing-registration" role="status">{language==="mr"?`नोंदणी आधीच सादर झाली आहे. अर्ज क्रमांक: ${existing}`:`Registration already submitted. Application reference: ${existing}`}</div>}
-    {kind==="owner"&&<p className="field-note registration-notice">{language==="mr"?"नोंदणी क्रमाने संघ स्लॉट दिला जाईल. मंजुरी आणि पेमेंट पडताळणीनंतर तुमच्या संघाचे नाव, मालकांची नावे आणि लोगो सार्वजनिक टीम यादीत दाखवले जातील.":"Team slots are assigned in submission order. After approval and payment verification, your team name, owner name(s), and logo will appear on the public team list."}</p>}
+    {kind==="player"&&!playerRegistrationOpen&&<p className="field-note registration-notice">{language==="mr"?"खेळाडू नोंदणी बंद झाली आहे.":"Player registration is closed."}</p>}
     {fields.map(([name,label,type,required])=>{
       let control;
       if(Array.isArray(type))control=<select id={kind+"_"+name} required={required} value={values[name]||""} onChange={e=>setValue(name,e.target.value)}><option value="">{language==="mr"?"निवडा":"Select"}</option>{type.map(option=><option key={option} value={option}>{option}</option>)}</select>;
       else if(type==="area")control=<textarea id={kind+"_"+name} value={values[name]||""} onChange={e=>setValue(name,e.target.value)} />;
       else if(type==="file")control=<input id={kind+"_"+name} required={required} type="file" accept="image/jpeg,image/png,image/webp" onChange={e=>setValue(name,e.target.files)} />;
       else if(name==="whatsapp")control=<input id={kind+"_"+name} required={required} type="tel" inputMode="numeric" pattern="[0-9]{10}" maxLength="10" value={values[name]||""} onChange={e=>setValue(name,e.target.value.replace(/\D/g,"").slice(0,10))} />;
-      else if(name==="dob")control=<div className="dob-control"><input id={kind+"_"+name} required={required} type="text" inputMode="numeric" maxLength="10" placeholder="DD/MM/YYYY" value={values[name]||""} onChange={e=>{
-        const digits=e.target.value.replace(/\D/g,"").slice(0,8);
-        const formatted=digits.length<=2?digits:digits.length<=4?`${digits.slice(0,2)}/${digits.slice(2)}`:`${digits.slice(0,2)}/${digits.slice(2,4)}/${digits.slice(4)}`;
-        setValue(name,formatted);
-      }} /><button className="dob-calendar-button" type="button" aria-label={language==="mr"?"कॅलेंडरमधून जन्मतारीख निवडा":"Choose date of birth from calendar"} title={language==="mr"?"कॅलेंडरमधून निवडा":"Choose from calendar"} onClick={openDobCalendar}><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></button><input id={`${kind}_dob_calendar`} className="dob-native-input" type="date" aria-label={language==="mr"?"जन्मतारीख निवडा":"Choose date of birth"} max={toLocalIsoDate()} value={dobFromIso(values[name] ? (()=>{const m=/^(\d{2})\/(\d{2})\/(\d{4})$/.exec(values[name]||"");return m?`${m[3]}-${m[2]}-${m[1]}`:"";})():"")} onChange={e=>{
-        if(!e.target.value)return;
-        setValue(name,dobFromIso(e.target.value));
-      }} /></div>;
+      else if(name==="age")control=<input id={kind+"_"+name} required={required} type="number" min="1" step="1" inputMode="numeric" value={values[name]||""} onChange={e=>setValue(name,e.target.value)} />;
       else control=<input id={kind+"_"+name} required={required} type={type} value={values[name]||""} onChange={e=>setValue(name,e.target.value)} />;
       const paymentPanel=name==="photo"?<div className="payment-panel">
         <div><span className="payment-kicker">{kind==="player"?(language==="mr"?"खेळाडू नोंदणी शुल्क":"Player registration fee"):(language==="mr"?"संघमालक नोंदणी शुल्क":"Team owner registration fee")}</span><strong>{kind==="player"?`₹${config.playerFee}`:`₹${config.ownerFee}`}</strong></div>
@@ -359,15 +416,15 @@ function RegistrationForm({kind,language}) {
       </div>:null;
       return <Fragment key={name}><div><label htmlFor={kind+"_"+name}>{label}{required?" *":""}</label>{control}{name==="paymentDone"&&<small className="field-note">{language==="mr"?"UPI पेमेंट पूर्ण झाल्यावरच होय निवडा. अॅडमिन तुमचा व्यवहार पडताळेल.":"Choose Yes only after completing your UPI payment. An admin will verify your receipt."}</small>}</div>{paymentPanel}</Fragment>;
     })}
-    <button className="btn btn-primary registration-submit" type="submit" disabled={loading||!!existing}><span>{existing?(language==="mr"?"नोंदणी सादर झाली":"Already submitted"):loading?(language==="mr"?"सादर करत आहे…":"Submitting…"):kind==="player"?(language==="mr"?"नोंदणी सादर करा":"Submit registration"):(language==="mr"?"सादर करा":"Submit")}</span><span aria-hidden="true">↗</span></button>
+    {kind==="player"&&playerRegistrationOpen&&<button className="btn btn-primary registration-submit" type="submit" disabled={loading||!!existing}><span>{existing?(language==="mr"?"नोंदणी सादर झाली":"Already submitted"):loading?(language==="mr"?"सादर करत आहे…":"Submitting…"):language==="mr"?"नोंदणी सादर करा":"Submit registration"}</span><span aria-hidden="true">↗</span></button>}
     {message&&<div className="msg ok" role="status">{message}</div>}
 
     {kind==="owner"&&<div className="owner-access">
-      <div className="form-intro"><h3>{language==="mr"?"माझा संघ डॅशबोर्ड":"My team dashboard"}</h3><p>{language==="mr"?"अॅडमिनकडून मंजुरी मिळाल्यानंतर ईमेलवर लॉगिन कोड मागवा.":"After admin approval, request a sign-in code sent to your email."}</p></div>
-      {!ownerToken?<><label htmlFor="owner-login-email">Email</label><input id="owner-login-email" type="email" value={ownerEmail} onChange={e=>setOwnerEmail(e.target.value)} />
+      <div className="form-intro"><h3>{language==="mr"?"माझा संघ डॅशबोर्ड":"My team dashboard"}</h3><p className={ownerLoginEnabled?"":"owner-login-after-auction"}>{ownerLoginEnabled?(language==="mr"?"अॅडमिनकडून मंजुरी मिळाल्यानंतर ईमेलवर लॉगिन कोड मागवा.":"After admin approval, request a sign-in code sent to your email."):(language==="mr"?"लिलावानंतर संघमालक लॉगिन सुरू केले जाईल.":"Team owner login will be activated after the auction.")}</p></div>
+      {ownerLoginEnabled&&!ownerToken?<><label htmlFor="owner-login-email">Email</label><input id="owner-login-email" type="email" value={ownerEmail} onChange={e=>setOwnerEmail(e.target.value)} />
       <button className="btn btn-outline" type="button" onClick={requestOwnerCode}>Email me a sign-in code</button>
       {ownerOtpSent&&<><label htmlFor="owner-code">6-digit code</label><input id="owner-code" inputMode="numeric" maxLength="6" value={ownerCode} onChange={e=>setOwnerCode(e.target.value)} /><button className="btn btn-primary" type="button" onClick={verifyOwnerCode}>Verify code</button></>}
-      </>:ownerData&&<div className="owner-dashboard"><h3>{ownerData.team?.name||"Your team"}</h3><p>{ownerData.team?.owner} · {ownerData.team?.email}</p><p>Status: {ownerData.team?.status||"pending"} · Payment: {ownerData.team?.paymentStatus||"pending"}</p><h4>Players ({ownerData.players?.length||0})</h4>{ownerData.players?.length?ownerData.players.map(player=><article className="c owner-player" key={player.id}><div className="av">{player.photoSrc?<img src={player.photoSrc} alt="" />:"👤"}</div><h4>{player.name}</h4><p>{player.role} · #{player.jersey}</p></article>):<p>No players have been assigned yet.</p>}<button className="btn btn-outline" type="button" onClick={()=>{setOwnerToken("");setOwnerData(null);}}>Sign out</button></div>}
+      </>:ownerLoginEnabled&&ownerData&&<div className="owner-dashboard"><h3>{ownerData.team?.name||"Your team"}</h3><p>{ownerData.team?.owner} · {ownerData.team?.email}</p><p>Status: {ownerData.team?.status||"pending"} · Payment: {ownerData.team?.paymentStatus||"pending"}</p><h4>Players ({ownerData.players?.length||0})</h4>{ownerData.players?.length?ownerData.players.map(player=><article className="c owner-player" key={player.id}><div className="av">{player.photoSrc?<img src={player.photoSrc} alt="" />:"👤"}</div><h4>{player.name}</h4><p>{player.role} · #{player.jersey}</p></article>):<p>No players have been assigned yet.</p>}<button className="btn btn-outline" type="button" onClick={()=>{setOwnerToken("");setOwnerData(null);}}>Sign out</button></div>}
     </div>}
 
     {upiOpen&&<div className="upi-modal-backdrop" role="presentation" onMouseDown={e=>{if(e.target===e.currentTarget)setUpiOpen(false)}}><dialog className="upi-dialog" open><div className="upi-dialog-head"><div><h2>Choose a UPI app</h2><p>Choose an app installed on your phone.</p></div><button className="upi-dialog-close" type="button" onClick={()=>setUpiOpen(false)}>×</button></div><p className="upi-amount"><span>Payment amount</span><strong>{kind==="player"?`₹${config.playerFee}`:`₹${config.ownerFee}`}</strong></p><div className="upi-app-options">
@@ -405,11 +462,43 @@ function Navbar({language,setLanguage}) {
 function App() {
   const [language,setLanguage]=useState("en");
   const [tab,setTab]=useState("player");
+  const [now,setNow]=useState(Date.now());
+  const [playerRegistrationStatus,setPlayerRegistrationStatus]=useState(null);
   const [launchVisible,setLaunchVisible]=useState(true);
   const [teamCards,setTeamCards]=useState(seasonTeams);
   const [teamLoadIssue,setTeamLoadIssue]=useState("");
   const [sponsorCards,setSponsorCards]=useState(sponsors);
   const t=COPY[language];
+  const ownerLoginEnabled=playerRegistrationStatus?.ownerLoginEnabled===true;
+
+  useEffect(()=>{
+    const timer=setInterval(()=>setNow(Date.now()),1000);
+    return()=>clearInterval(timer);
+  },[]);
+
+  useEffect(()=>{
+    if(!config.sheetsUrl)return;
+    let cancelled=false;
+    let timer=null;
+    const loadStatus=async()=>{
+      try{
+        const statusUrl=new URL(config.sheetsUrl);
+        statusUrl.searchParams.set("action","publicRegistrationStatus");
+        const response=await fetch(statusUrl.toString(),{cache:"no-store"});
+        const result=await response.json();
+        if(result.error)throw new Error(result.error);
+        if(!cancelled){
+          setPlayerRegistrationStatus(result);
+          if(!timer)timer=setInterval(loadStatus,30000);
+        }
+      }catch(error){
+        console.error("Could not load player registration availability.",error);
+      }
+    };
+    loadStatus();
+    window.addEventListener("focus",loadStatus);
+    return()=>{cancelled=true;clearInterval(timer);window.removeEventListener("focus",loadStatus);};
+  },[]);
 
   useEffect(()=>{
     const timer=setTimeout(()=>setLaunchVisible(false),350);
@@ -551,6 +640,8 @@ function App() {
     return()=>{cancelled=true};
   },[]);
 
+  const playerRegistrationOpen=now<PLAYER_REGISTRATION_DEADLINE.getTime()&&playerRegistrationStatus?.open!==false;
+
   if(window.location.pathname=== "/admin"||window.location.hash==="admin")return <Admin />;
 
   const rules=language==="mr"?[
@@ -584,15 +675,16 @@ function App() {
       <section id="register" className="section register-section">
         <div className="in">
           <div className="registration-animation" aria-hidden="true"><dotlottie-player src="/images/animations/registration-cricket-bounce.lottie" background="transparent" speed="1" loop autoplay /></div>
-          <div className="section-heading rv"><span className="section-kicker">{t.registerKicker}</span><h2>{t.registerTitle}</h2><p>{t.registerSub}</p></div>
+          <div className="section-heading rv"><span className="section-kicker">{t.registerKicker}</span><h2>{t.registerTitle}</h2><p>{ownerLoginEnabled?(language==="mr"?"खेळाडू नोंदणी सुरू आहे. विद्यमान संघमालक डॅशबोर्डमध्ये साइन इन करू शकतात.":"Player registration is open. Existing team owners can sign in to their dashboard."):t.registerSub}</p></div>
+          <PlayerRegistrationCountdown language={language} status={playerRegistrationStatus} now={now} />
           <div className="tabs rv">
             <button className={tab==="player"?"on":""} type="button" onClick={()=>setTab("player")}>{t.playerTab}</button>
             <button className={tab==="owner"?"on":""} type="button" onClick={()=>setTab("owner")}>{t.ownerTab}</button>
             <a className="mode-admin" href="/admin">Admin</a>
           </div>
           <div className="form-card rv">
-            <div className="form-intro"><h3>{tab==="player"?t.playerFormTitle:t.ownerFormTitle}</h3><p>{t.requiredHint}</p></div>
-            <RegistrationForm kind={tab} language={language} />
+            {tab==="player"&&<div className="form-intro"><h3>{t.playerFormTitle}</h3><p>{t.requiredHint}</p></div>}
+            <RegistrationForm kind={tab} language={language} playerRegistrationOpen={playerRegistrationOpen} ownerLoginEnabled={ownerLoginEnabled} />
           </div>
         </div>
       </section>
@@ -641,13 +733,13 @@ function App() {
       </div></section>
 
       <section id="faq" className="section section-tint"><div className="in"><div className="section-heading rv"><span className="section-kicker">{t.faqKicker}</span><h2>{t.faqTitle}</h2></div>
-        <details className="rv"><summary>{language==="mr"?"नोंदणी कोणासाठी खुली आहे?":"Who can register?"}</summary><p>{language==="mr"?"जैन समाजातील इच्छुक खेळाडू आणि संघमालक नोंदणी करू शकतात.":"Interested players and team owners from the Jain community are welcome."}</p></details>
-        <details className="rv"><summary>{language==="mr"?"नोंदणी शुल्क किती आहे?":"How much is the registration fee?"}</summary><p>Players: ₹{config.playerFee} • Team owners: ₹{config.ownerFee}</p></details>
-        <details className="rv"><summary>{language==="mr"?"संघमालकांची निवड कशी होते?":"How are team owners selected?"}</summary><p>{language==="mr"?"समिती संघमालकांच्या नोंदणीची माहिती पडताळून अंतिम निर्णय कळवते.":"The committee reviews owner registrations and shares its final decision."}</p></details>
+        <details className="rv"><summary>{language==="mr"?"नोंदणी कोणासाठी खुली आहे?":"Who can register?"}</summary><p>{language==="mr"?"खेळाडूंसाठी नोंदणी ३ जानेवारी २०२७ पर्यंत किंवा पहिल्या ८० खेळाडूंपर्यंत खुली आहे. संघमालकांचे १० स्लॉट भरले आहेत.":"Player registration is open until 3 January 2027 or the first 80 players, whichever comes first. All 10 team owner slots are filled."}</p></details>
+        <details className="rv"><summary>{language==="mr"?"नोंदणी शुल्क किती आहे?":"How much is the registration fee?"}</summary><p>{language==="mr"?`खेळाडू नोंदणी शुल्क: ₹${config.playerFee}`:`Player registration fee: ₹${config.playerFee}`}</p></details>
+        <details className="rv"><summary>{language==="mr"?"संघमालकांची निवड कशी होते?":"How are team owners selected?"}</summary><p>{language==="mr"?"१० संघमालक निश्चित झाले आहेत. विद्यमान मालकांसाठी लॉगिन लिलावानंतर सुरू होईल.":"All 10 team owners have been finalized. Login for existing owners will be available after the auction."}</p></details>
         <details className="rv"><summary>{language==="mr"?"नोंदणीनंतर पुढे काय?":"What happens after I register?"}</summary><p>{language==="mr"?"समिती WhatsApp वर तुमच्याशी संपर्क साधेल.":"The committee will contact you on WhatsApp."}</p></details>
       </div></section>
     </main>
-    <footer className="site-footer"><div className="footer-layout"><Brand footer /><nav className="footer-nav" aria-label="Footer navigation"><a href="#sponsors">{t.navPartners}</a><a href="#team-owners">{TEAM_COPY[language].navTeams}</a><a href="#winners">{t.navChampions}</a><a href="#about">{t.navAbout}</a><a href="#schedule">{t.navJourney}</a><a href="#rules">{t.navRules}</a><a href="#faq">{t.navFaq}</a><a href="#register">{t.navRegister} ↗</a><a href="/admin">Admin</a></nav><aside className="social-dock footer-socials" aria-label="Connect with BJS"><a className="social-link social-instagram" href="https://www.instagram.com/bjs_premierleague_kurundwad" target="_blank" rel="noopener noreferrer" aria-label="BJS on Instagram"><span aria-hidden="true">◎</span></a></aside><p className="footer-motto">{t.footerLine}</p><p className="footer-credit">Website designed &amp; developed by <a href="https://abhishekmagdum.netlify.app" target="_blank" rel="noopener noreferrer">Abhishek Magdum</a></p></div></footer>
+    <footer className="site-footer"><div className="footer-layout"><Brand footer /><nav className="footer-nav" aria-label="Footer navigation"><a href="#sponsors">{t.navPartners}</a><a href="#team-owners">{TEAM_COPY[language].navTeams}</a><a href="#winners">{t.navChampions}</a><a href="#about">{t.navAbout}</a><a href="#schedule">{t.navJourney}</a><a href="#rules">{t.navRules}</a><a href="#faq">{t.navFaq}</a><a href="#register">{t.navRegister} ↗</a><a href="/admin">Admin</a></nav><aside className="social-dock footer-socials" aria-label="Connect with BJS"><a className="social-link social-instagram" href="https://www.instagram.com/bjs_premierleague_kurundwad" target="_blank" rel="noopener noreferrer" aria-label="BJS on Instagram"><span aria-hidden="true">◎</span></a></aside><p className="footer-motto">{t.footerLine}</p><p className="footer-credit">Website designed &amp; developed by <a href="https://abhishekmagdum.netlify.app" target="_blank" rel="noopener noreferrer">Abhishek Magdum</a></p><VisitorCounter language={language} /></div></footer>
   </>;
 }
 

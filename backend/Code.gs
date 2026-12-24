@@ -1,5 +1,5 @@
 const PLAYER_HEADERS = [
-  "id", "createdAt", "name", "whatsapp", "email", "dob", "role",
+  "id", "createdAt", "name", "whatsapp", "email", "age", "role",
   "jersey", "jerseyName", "paymentDone", "photoUrl", "paymentProofUrl", "assignedTeam",
   "paymentStatus", "status", "assignedOwnerEmail", "confirmationEmailSent"
 ];
@@ -10,7 +10,10 @@ const OWNER_HEADERS = [
 ];
 const WEBSITE_TEAM_HEADERS = ["id", "teamNumber", "ownerNames", "firmName", "teamLogoUrl", "updatedAt"];
 const SPONSOR_HEADERS = ["id", "name", "firmName", "sponsorLogoUrl", "active", "updatedAt"];
+const SITE_VISITOR_HEADERS = ["visitorHash", "firstSeenAt"];
 const UPLOAD_LIMIT = 3 * 1024 * 1024;
+const PLAYER_REGISTRATION_LIMIT = 80;
+const PLAYER_REGISTRATION_DEADLINE = "2027-01-03T23:59:59+05:30";
 const IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"];
 const MIN_REGISTRATION_ID = 1000;
 const MAX_REGISTRATION_ID = 9999;
@@ -40,6 +43,7 @@ function headersFor(name) {
   if (name === "owners") return OWNER_HEADERS;
   if (name === "WebsiteTeams") return WEBSITE_TEAM_HEADERS;
   if (name === "Sponsors") return SPONSOR_HEADERS;
+  if (name === "SiteVisitors") return SITE_VISITOR_HEADERS;
   throw new Error("Unknown registration type.");
 }
 
@@ -324,7 +328,7 @@ function fileIdFromUpload(data, urlKey, idKey) {
 
 function validateSubmission(sheetName, data) {
   const required = sheetName === "players"
-    ? ["name", "whatsapp", "dob", "role", "jersey", "paymentDone"]
+    ? ["name", "whatsapp", "age", "role", "jersey", "paymentDone"]
     : ["name", "whatsapp", "email", "team", "paymentDone"];
   const missing = required.filter(key => !String(data[key] || "").trim());
   if (missing.length) throw new Error("Missing required fields: " + missing.join(", "));
@@ -342,10 +346,10 @@ function validateSubmission(sheetName, data) {
       "यष्टीरक्षक": "Wicketkeeper"
     };
     data.role = roleMap[String(data.role)] || String(data.role);
-    const dobValue = String(data.dob);
-    const dob = /^\d{4}-\d{2}-\d{2}$/.test(dobValue) ? new Date(dobValue + "T00:00:00Z") : null;
-    if (!dob || isNaN(dob.getTime()) || dob.toISOString().slice(0, 10) !== dobValue || dob.getTime() > Date.now()) {
-      throw new Error("Enter a valid date of birth.");
+    const ageValue = String(data.age);
+    const age = Number(ageValue);
+    if (!/^[1-9]\d*$/.test(ageValue) || !Number.isSafeInteger(age)) {
+      throw new Error("Enter age as a whole number of years.");
     }
     if (["34", "36", "38", "40", "42", "44", "46", "48"].indexOf(String(data.jersey)) === -1) {
       throw new Error("Select a valid jersey number.");
@@ -494,6 +498,28 @@ function doPost(event) {
   let lockAcquired = false;
   try {
     const request = JSON.parse(event.postData.contents);
+    if (request.action === "recordUniqueVisitor") {
+      const visitorId = String(request.visitorId || "").trim().toLowerCase();
+      if (!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(visitorId)) {
+        throw new Error("Invalid visitor identifier.");
+      }
+      lock.waitLock(30000);
+      lockAcquired = true;
+      const sheet = sheetFor("SiteVisitors", headersFor("SiteVisitors"));
+      const visitorHash = hashVisitorId(visitorId);
+      const lastRow = sheet.getLastRow();
+      const existing = lastRow < 2
+        ? null
+        : sheet.getRange(2, 1, lastRow - 1, 1)
+          .createTextFinder(visitorHash)
+          .matchEntireCell(true)
+          .findNext();
+      if (!existing) sheet.appendRow([visitorHash, new Date().toISOString()]);
+      const count = sheet.getLastRow() - 1;
+      lock.releaseLock();
+      lockAcquired = false;
+      return json({ ok: true, count: count });
+    }
     if (request.action === "adminUpdatePlayerDetails") {
       adminRequired(request);
       updatePlayerDetails(request.id, request.fields);
@@ -543,6 +569,7 @@ function doPost(event) {
       return json({ ok: true });
     }
     const name = request.sheet;
+    if (name === "owners") throw new Error("Team owner registration is closed.");
     if (name !== "players" && name !== "owners") throw new Error("Unknown registration type.");
     const paymentIssues = paymentConfigurationIssues();
     if (paymentIssues.length) {
@@ -584,6 +611,14 @@ function doPost(event) {
         return json({ ok: true, id: existing.data.id, emailQueued: emailQueued });
       }
       return json({ ok: true, id: existing.data.id, emailSent: true });
+    }
+    if (name === "players") {
+      const status = playerRegistrationStatus();
+      if (!status.open) {
+        throw new Error(status.count >= PLAYER_REGISTRATION_LIMIT
+          ? "The first 80 player registrations are complete."
+          : "Player registration closed on 3 January 2027.");
+      }
     }
     data.id = nextRegistrationId();
     if (name === "players") validateUniquePlayer(data, data.id);
@@ -627,6 +662,14 @@ function doPost(event) {
   }
 }
 
+function hashVisitorId(visitorId) {
+  return Utilities.computeDigest(
+    Utilities.DigestAlgorithm.SHA_256,
+    visitorId,
+    Utilities.Charset.UTF_8
+  ).map(byte => ("0" + (byte & 255).toString(16)).slice(-2)).join("");
+}
+
 function issueToken(email, role) {
   const token = Utilities.getUuid() + Utilities.getUuid();
   CacheService.getScriptCache().put(role + ":" + token, email, 21600);
@@ -653,9 +696,31 @@ function adminRequired(parameters) {
   return email;
 }
 
+function playerRegistrationStatus() {
+  const count = existingRowsFor("players").filter(row => String(row.data.id || "").trim()).length;
+  const deadlinePassed = Date.now() > Date.parse(PLAYER_REGISTRATION_DEADLINE);
+  return {
+    count: count,
+    limit: PLAYER_REGISTRATION_LIMIT,
+    deadline: PLAYER_REGISTRATION_DEADLINE,
+    open: count < PLAYER_REGISTRATION_LIMIT && !deadlinePassed,
+    ownerLoginEnabled: PropertiesService.getScriptProperties().getProperty("OWNER_LOGIN_ENABLED") === "true"
+  };
+}
+
+function requireOwnerLoginEnabled() {
+  if (PropertiesService.getScriptProperties().getProperty("OWNER_LOGIN_ENABLED") !== "true") {
+    throw new Error("Team owner login will be available after the auction.");
+  }
+}
+
 function doGet(event) {
   const params = event.parameter || {};
   try {
+    if (params.action === "publicRegistrationStatus") {
+      return json(playerRegistrationStatus());
+    }
+
     if (params.action === "publicTeamList") {
       const lock = LockService.getScriptLock();
       lock.waitLock(30000);
@@ -926,7 +991,7 @@ function doGet(event) {
         profile: {
           id: data.id, createdAt: data.createdAt, name: data.name,
           whatsapp: data.whatsapp, email: data.email,
-          dob: data.dob,
+          age: data.age,
           role: data.role, jersey: data.jersey, jerseyName: data.jerseyName || "",
           paymentDone: data.paymentDone,
           photoFileId: photoFileId,
@@ -951,6 +1016,7 @@ function doGet(event) {
     }
 
     if (params.action === "ownerRequestCode") {
+      requireOwnerLoginEnabled();
       const owner = ownerByEmail(params.email);
       if (!owner) throw new Error("Owner access is available after admin approval.");
       const code = String(Math.floor(100000 + Math.random() * 900000));
@@ -970,6 +1036,7 @@ function doGet(event) {
     }
 
     if (params.action === "ownerVerifyCode") {
+      requireOwnerLoginEnabled();
       const email = String(params.email || "").trim().toLowerCase();
       const cache = CacheService.getScriptCache();
       const attemptsKey = "otp_attempts:" + email;
@@ -987,6 +1054,7 @@ function doGet(event) {
     }
 
     if (params.action === "ownerData") {
+      requireOwnerLoginEnabled();
       const email = emailForToken(params.token, "owner");
       const owner = ownerByEmail(email);
       if (!owner) throw new Error("Owner session expired or no longer approved.");
@@ -1017,6 +1085,7 @@ function doGet(event) {
     }
 
     if (params.action === "ownerAsset") {
+      requireOwnerLoginEnabled();
       const email = emailForToken(params.token, "owner");
       if (!ownerByEmail(email)) throw new Error("Owner session expired.");
       const fileId = String(params.fileId || "");
