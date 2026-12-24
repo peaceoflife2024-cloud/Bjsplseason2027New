@@ -8,6 +8,8 @@ const OWNER_HEADERS = [
   "paymentDone", "notes", "photoUrl", "paymentProofUrl", "teamLogoUrl",
   "paymentStatus", "status", "confirmationEmailSent"
 ];
+const WEBSITE_TEAM_HEADERS = ["id", "teamNumber", "ownerNames", "firmName", "teamLogoUrl", "updatedAt"];
+const SPONSOR_HEADERS = ["id", "name", "firmName", "sponsorLogoUrl", "active", "updatedAt"];
 const UPLOAD_LIMIT = 3 * 1024 * 1024;
 const IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"];
 const MIN_REGISTRATION_ID = 1000;
@@ -36,12 +38,25 @@ function sheetFor(name, headers) {
 function headersFor(name) {
   if (name === "players") return PLAYER_HEADERS;
   if (name === "owners") return OWNER_HEADERS;
+  if (name === "WebsiteTeams") return WEBSITE_TEAM_HEADERS;
+  if (name === "Sponsors") return SPONSOR_HEADERS;
   throw new Error("Unknown registration type.");
 }
 
 function rowsFor(name) {
   const sheet = sheetFor(name, headersFor(name));
   if (sheet.getLastRow() < 2) return [];
+  const values = sheet.getDataRange().getValues();
+  const headers = values[0];
+  return values.slice(1).map((row, index) => ({
+    rowNumber: index + 2,
+    data: Object.fromEntries(headers.map((header, column) => [header, row[column]]))
+  }));
+}
+
+function existingRowsFor(name) {
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(name);
+  if (!sheet || sheet.getLastRow() < 2) return [];
   const values = sheet.getDataRange().getValues();
   const headers = values[0];
   return values.slice(1).map((row, index) => ({
@@ -89,6 +104,96 @@ function publicOwnerForTeam(teamNumber) {
     String(row.data.status || "").toLowerCase() === "approved" &&
     String(row.data.paymentStatus || "").toLowerCase() === "paid"
   ) || null;
+}
+
+function parseOwnerNames(value) {
+  if (Array.isArray(value)) {
+    return value.map(name => String(name || "").trim()).filter(Boolean);
+  }
+  const text = String(value || "").trim();
+  if (!text) return [];
+  try {
+    const parsed = JSON.parse(text);
+    if (Array.isArray(parsed)) return parseOwnerNames(parsed);
+  } catch (error) {
+    // Older manually-entered values can be comma- or line-separated.
+  }
+  return text.split(/[,\n;]/).map(name => name.trim()).filter(Boolean);
+}
+
+function managedTeamForNumber(teamNumber) {
+  const number = Number(teamNumber);
+  return existingRowsFor("WebsiteTeams").find(row => Number(row.data.teamNumber) === number) || null;
+}
+
+function upsertManagedRow(sheetName, id, data) {
+  const existing = rowsFor(sheetName).find(row => String(row.data.id) === String(id));
+  if (existing) {
+    updateRow(sheetName, id, data);
+    return;
+  }
+  const sheet = sheetFor(sheetName, headersFor(sheetName));
+  const headers = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0];
+  sheet.appendRow(headers.map(header => data[header] === undefined ? "" : data[header]));
+}
+
+function saveManagedWebsiteTeam(team, uploadedLogo) {
+  if (!team || typeof team !== "object" || Array.isArray(team)) throw new Error("Invalid website team details.");
+  const number = Number(team.teamNumber);
+  if (!Number.isInteger(number) || number < 1 || number > 10) throw new Error("Select a valid team slot.");
+  const firmName = String(team.firmName || "").trim();
+  const ownerNames = parseOwnerNames(team.ownerNames);
+  if (firmName.length > 100) throw new Error("Firm or team name must be 100 characters or fewer.");
+  if (ownerNames.length > 4 || ownerNames.some(name => name.length > 100)) {
+    throw new Error("Enter up to four owner names, each 100 characters or fewer.");
+  }
+  const id = "TEAM-" + String(number).padStart(2, "0");
+  const existing = rowsFor("WebsiteTeams").find(row => String(row.data.id) === id);
+  const data = {
+    id: id,
+    teamNumber: number,
+    ownerNames: JSON.stringify(ownerNames),
+    firmName: firmName,
+    teamLogoUrl: uploadedLogo ? uploadedLogo.url : (existing ? existing.data.teamLogoUrl : ""),
+    updatedAt: new Date().toISOString()
+  };
+  upsertManagedRow("WebsiteTeams", id, data);
+  return {
+    id: id,
+    teamNumber: number,
+    ownerNames: ownerNames,
+    firmName: firmName,
+    teamLogoFileId: fileIdFromUpload(data, "teamLogoUrl", "teamLogoFileId"),
+    hasLogo: !!fileIdFromUpload(data, "teamLogoUrl", "teamLogoFileId")
+  };
+}
+
+function saveManagedSponsor(sponsor, uploadedLogo) {
+  if (!sponsor || typeof sponsor !== "object" || Array.isArray(sponsor)) throw new Error("Invalid partner details.");
+  const id = String(sponsor.id || "").trim() || "PARTNER-" + Utilities.getUuid();
+  if (!/^[A-Za-z0-9-]{1,80}$/.test(id)) throw new Error("Invalid partner record.");
+  const name = String(sponsor.name || "").trim();
+  const firmName = String(sponsor.firmName || "").trim();
+  if (!name || name.length > 100) throw new Error("Partner name must be 1 to 100 characters.");
+  if (!firmName || firmName.length > 120) throw new Error("Firm name must be 1 to 120 characters.");
+  const existing = rowsFor("Sponsors").find(row => String(row.data.id) === id);
+  const data = {
+    id: id,
+    name: name,
+    firmName: firmName,
+    sponsorLogoUrl: uploadedLogo ? uploadedLogo.url : (existing ? existing.data.sponsorLogoUrl : ""),
+    active: sponsor.active === false || String(sponsor.active).toLowerCase() === "false" ? false : true,
+    updatedAt: new Date().toISOString()
+  };
+  upsertManagedRow("Sponsors", id, data);
+  return {
+    id: id,
+    name: name,
+    firmName: firmName,
+    active: data.active,
+    sponsorLogoFileId: fileIdFromUpload(data, "sponsorLogoUrl", "sponsorLogoFileId"),
+    hasLogo: !!fileIdFromUpload(data, "sponsorLogoUrl", "sponsorLogoFileId")
+  };
 }
 
 function nextRegistrationId() {
@@ -394,6 +499,26 @@ function doPost(event) {
       updatePlayerDetails(request.id, request.fields);
       return json({ ok: true });
     }
+    if (request.action === "adminSaveWebsiteTeam") {
+      adminRequired(request);
+      let uploadedLogo = null;
+      if (request.teamLogo) {
+        uploadedLogo = storeImage(request.teamLogo, "Team logo");
+        createdFiles.push(uploadedLogo.id);
+      }
+      const team = saveManagedWebsiteTeam(request.team, uploadedLogo);
+      return json({ ok: true, team: team });
+    }
+    if (request.action === "adminSaveSponsor") {
+      adminRequired(request);
+      let uploadedLogo = null;
+      if (request.sponsorLogo) {
+        uploadedLogo = storeImage(request.sponsorLogo, "Partner logo");
+        createdFiles.push(uploadedLogo.id);
+      }
+      const sponsor = saveManagedSponsor(request.sponsor, uploadedLogo);
+      return json({ ok: true, sponsor: sponsor });
+    }
     if (request.action === "adminUpdateOwnerDetails") {
       adminRequired(request);
       const owner = rowsFor("owners").find(row => String(row.data.id) === String(request.id));
@@ -408,7 +533,7 @@ function doPost(event) {
         throw new Error("No owner details were provided.");
       }
       updateOwnerDetails(request.id, request.fields || {}, uploadedLogo ? uploadedLogo.url : "");
-      if (uploadedLogo && oldLogoId && oldLogoId !== uploadedLogo.id && !isRegistrationAsset(oldLogoId)) {
+      if (uploadedLogo && oldLogoId && oldLogoId !== uploadedLogo.id && !isReferencedImage(oldLogoId)) {
         try {
           DriveApp.getFileById(oldLogoId).setTrashed(true);
         } catch (error) {
@@ -540,21 +665,25 @@ function doGet(event) {
           String(row.data.status || "").toLowerCase() === "approved" &&
           String(row.data.paymentStatus || "").toLowerCase() === "paid"
         );
+        const websiteTeams = existingRowsFor("WebsiteTeams");
         const teams = Array.from({ length: 10 }, (_, index) => {
           const number = index + 1;
           const owner = eligibleOwners.find(row => Number(row.data.teamNumber) === number);
-          if (!owner) {
-            return { teamNumber: number, number: String(number).padStart(2, "0"), name: "", owners: [], hasLogo: false };
-          }
-          const owners = [owner.data.name, owner.data.coOwnerName]
-            .map(name => String(name || "").trim())
-            .filter((name, ownerIndex, names) => name && names.indexOf(name) === ownerIndex);
+          const managed = websiteTeams.find(row => Number(row.data.teamNumber) === number) || null;
+          const registeredOwners = owner
+            ? [owner.data.name, owner.data.coOwnerName].map(name => String(name || "").trim()).filter((name, ownerIndex, names) => name && names.indexOf(name) === ownerIndex)
+            : [];
+          const managedOwners = managed ? parseOwnerNames(managed.data.ownerNames) : [];
+          const managedLogo = managed && fileIdFromUpload(managed.data, "teamLogoUrl", "teamLogoFileId");
+          const registeredLogo = owner && fileIdFromUpload(owner.data, "teamLogoUrl", "teamLogoFileId");
           return {
             teamNumber: number,
             number: String(number).padStart(2, "0"),
-            name: String(owner.data.team || "").trim(),
-            owners: owners,
-            hasLogo: !!fileIdFromUpload(owner.data, "teamLogoUrl", "teamLogoFileId")
+            name: managed && String(managed.data.firmName || "").trim()
+              ? String(managed.data.firmName).trim()
+              : String(owner && owner.data.team || "").trim(),
+            owners: managedOwners.length ? managedOwners : registeredOwners,
+            hasLogo: !!(managedLogo || registeredLogo)
           };
         });
         return json({ teams: teams });
@@ -564,10 +693,38 @@ function doGet(event) {
     }
 
     if (params.action === "publicTeamAsset") {
+      const managed = managedTeamForNumber(params.teamNumber);
+      const managedLogo = managed && fileIdFromUpload(managed.data, "teamLogoUrl", "teamLogoFileId");
+      if (managedLogo) return imageData(managedLogo);
       const owner = publicOwnerForTeam(params.teamNumber);
       if (!owner) throw new Error("This team is not available for public display.");
       const fileId = fileIdFromUpload(owner.data, "teamLogoUrl", "teamLogoFileId");
       if (!fileId) throw new Error("This team has no logo available.");
+      return imageData(fileId);
+    }
+
+    if (params.action === "publicSponsorList") {
+      const partnerList = existingRowsFor("Sponsors").map(row => {
+        const data = row.data;
+        return {
+          id: String(data.id || ""),
+          name: String(data.name || ""),
+          firmName: String(data.firmName || ""),
+          active: String(data.active).toLowerCase() !== "false",
+          hasLogo: !!fileIdFromUpload(data, "sponsorLogoUrl", "sponsorLogoFileId")
+        };
+      });
+      return json({ sponsors: partnerList });
+    }
+
+    if (params.action === "publicSponsorAsset") {
+      const sponsor = existingRowsFor("Sponsors").find(row =>
+        String(row.data.id) === String(params.id) &&
+        String(row.data.active).toLowerCase() !== "false"
+      );
+      if (!sponsor) throw new Error("This partner is not available for public display.");
+      const fileId = fileIdFromUpload(sponsor.data, "sponsorLogoUrl", "sponsorLogoFileId");
+      if (!fileId) throw new Error("This partner has no logo available.");
       return imageData(fileId);
     }
 
@@ -600,6 +757,22 @@ function doGet(event) {
           data.teamLogoFileId = fileIdFromUpload(row.data, "teamLogoUrl", "teamLogoFileId");
           return data;
         }),
+        websiteTeams: rowsFor("WebsiteTeams").map(row => ({
+          id: String(row.data.id || ""),
+          teamNumber: Number(row.data.teamNumber),
+          ownerNames: parseOwnerNames(row.data.ownerNames),
+          firmName: String(row.data.firmName || ""),
+          teamLogoFileId: fileIdFromUpload(row.data, "teamLogoUrl", "teamLogoFileId"),
+          hasLogo: !!fileIdFromUpload(row.data, "teamLogoUrl", "teamLogoFileId")
+        })),
+        sponsors: rowsFor("Sponsors").map(row => ({
+          id: String(row.data.id || ""),
+          name: String(row.data.name || ""),
+          firmName: String(row.data.firmName || ""),
+          active: String(row.data.active).toLowerCase() !== "false",
+          sponsorLogoFileId: fileIdFromUpload(row.data, "sponsorLogoUrl", "sponsorLogoFileId"),
+          hasLogo: !!fileIdFromUpload(row.data, "sponsorLogoUrl", "sponsorLogoFileId")
+        })),
         teams: getLeagueTeams(),
         sheetUrl: SpreadsheetApp.getActiveSpreadsheet().getUrl()
       });
@@ -607,7 +780,7 @@ function doGet(event) {
 
     if (params.action === "adminAsset") {
       adminRequired(params);
-      if (!isRegistrationAsset(params.fileId)) throw new Error("This image is not a registration upload.");
+      if (!isReferencedImage(params.fileId)) throw new Error("This image is not available in the admin dashboard.");
       return imageData(params.fileId);
     }
 
@@ -866,7 +1039,7 @@ function doGet(event) {
 
 function updateRow(sheetName, id, updates) {
   const row = rowsFor(sheetName).find(item => String(item.data.id) === String(id));
-  if (!row) throw new Error("Registration not found.");
+  if (!row) throw new Error("Record not found.");
   const sheet = sheetFor(sheetName, headersFor(sheetName));
   Object.keys(updates).forEach(key => setCell(sheetName, row.rowNumber, key, updates[key]));
 }
@@ -931,13 +1104,19 @@ function updateOwnerDetails(id, fields, teamLogoUrl) {
   updateRow("owners", id, updates);
 }
 
-function isRegistrationAsset(fileId) {
+function isReferencedImage(fileId) {
   if (!fileId) return false;
-  return ["players", "owners"].some(name => rowsFor(name).some(row =>
+  const registrationAsset = ["players", "owners"].some(name => rowsFor(name).some(row =>
     fileIdFromUpload(row.data, "photoUrl", "photoFileId") === fileId ||
     fileIdFromUpload(row.data, "paymentProofUrl", "paymentProofFileId") === fileId ||
     (name === "owners" && fileIdFromUpload(row.data, "teamLogoUrl", "teamLogoFileId") === fileId)
   ));
+  if (registrationAsset) return true;
+  return rowsFor("WebsiteTeams").some(row =>
+    fileIdFromUpload(row.data, "teamLogoUrl", "teamLogoFileId") === fileId
+  ) || rowsFor("Sponsors").some(row =>
+    fileIdFromUpload(row.data, "sponsorLogoUrl", "sponsorLogoFileId") === fileId
+  );
 }
 
 function getLeagueTeams() {

@@ -28,3 +28,7 @@ After updating the Apps Script source, deploy a new Web app version for the publ
 Player email is optional; WhatsApp remains required and is used to prevent duplicate registrations. Confirmation email and email-based player sign-in are available only when an email address is provided. Team-owner email remains required for owner sign-in.
 
 The admin dashboard can edit player names and jersey details, plus owner names, team names, and team logos. Deploy the updated `Code.gs` as a new Web app version before using these admin controls.
+
+The Admin **Website content** tab manages public team cards and partners separately from registrations. The first admin list request creates additive `WebsiteTeams` and `Sponsors` sheets if they do not exist; these actions do not modify the existing `players` or `owners` sheets. Team entries store the team slot, owner display name(s), firm/team name, and a private Drive logo. Partner entries store the partner name, firm name, active/hidden state, and a private Drive logo. Hidden partners are retained and can be re-enabled.
+
+For these website-content controls, deploy the updated `Code.gs` as a new Web app version, then rebuild and deploy the frontend. Public team and partner cards continue to use existing static fallback content until an Admin-managed entry overrides it.

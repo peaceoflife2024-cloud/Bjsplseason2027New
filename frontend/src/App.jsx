@@ -62,7 +62,7 @@ const TEAM_COPY = {
     navTeams:"संघ",
     kicker:"सीझन २ • २०२७",
     title:<>दहा संघ. <span>एकच लीग.</span></>,
-    subtitle:"संघांचे स्लॉट नोंदणीच्या क्रमाने दिले जातील. मंजुरी आणि पेमेंट पडताळणीनंतरच संघाचे नाव, मालकांची नावे आणि लोगो येथे दिसतील.",
+    subtitle:"संघांचे स्लॉट नोंदणीच्या क्रमाने दिले जातील. अॅडमिनने जोडलेली नावे व लोगो आणि उपलब्ध मालकांची माहिती येथे दिसेल.",
     numberPrefix:"संघ",
     logoSoon:"लोगो लवकरच",
     nameSoon:"संघाचे नाव लवकरच जाहीर होईल",
@@ -76,7 +76,7 @@ const TEAM_COPY = {
     navTeams:"Teams",
     kicker:"SEASON 2 • 2027",
     title:<>Ten teams. <span>One league.</span></>,
-    subtitle:"Team slots are assigned in submission order. A team name, owner name(s), and logo appear here only after approval and payment verification.",
+    subtitle:"Team slots are assigned in submission order. Admin-managed names and logos appear here alongside available owner details.",
     numberPrefix:"TEAM",
     logoSoon:"Logo coming soon",
     nameSoon:"Team name to be announced",
@@ -408,6 +408,7 @@ function App() {
   const [launchVisible,setLaunchVisible]=useState(true);
   const [teamCards,setTeamCards]=useState(seasonTeams);
   const [teamLoadIssue,setTeamLoadIssue]=useState("");
+  const [sponsorCards,setSponsorCards]=useState(sponsors);
   const t=COPY[language];
 
   useEffect(()=>{
@@ -449,8 +450,7 @@ function App() {
           const number=String(team.number||team.teamNumber||"").padStart(2,"0");
           const fallback=seasonTeams.find(item=>item.number===number);
           const owners=Array.isArray(team.owners)?team.owners:[];
-          const hasBackendDetails=!!String(team.name||"").trim()||owners.length>0||!!team.hasLogo;
-          let logo=!hasBackendDetails&&fallback?fallback.logo:"";
+          let logo=fallback?fallback.logo:"";
           if(team.hasLogo){
             try{
               const assetUrl=new URL(config.sheetsUrl);
@@ -467,8 +467,8 @@ function App() {
           }
           return {
             number,
-            name:String(team.name||(!hasBackendDetails&&fallback?fallback.name:"")),
-            owners:owners.length?owners:(!hasBackendDetails&&fallback?fallback.owners:[]),
+            name:String(team.name||(fallback?fallback.name:"")),
+            owners:owners.length?owners:(fallback?fallback.owners:[]),
             logo
           };
         }));
@@ -479,6 +479,73 @@ function App() {
       }catch(error){
         console.error("Could not load the public team list.",error);
         if(!cancelled)setTeamLoadIssue("details");
+      }
+    })();
+    return()=>{cancelled=true};
+  },[]);
+
+  useEffect(()=>{
+    if(!config.sheetsUrl)return;
+    let cancelled=false;
+    (async()=>{
+      try{
+        const listUrl=new URL(config.sheetsUrl);
+        listUrl.searchParams.set("action","publicSponsorList");
+        const response=await fetch(listUrl.toString(),{cache:"no-store"});
+        const result=await response.json();
+        if(result.error)throw new Error(result.error);
+        if(!Array.isArray(result.sponsors))throw new Error("The public partner list is invalid.");
+        const loaded=await Promise.all(result.sponsors.map(async sponsor=>{
+          let logo="";
+          if(sponsor.hasLogo&&sponsor.active!==false){
+            try{
+              const assetUrl=new URL(config.sheetsUrl);
+              assetUrl.searchParams.set("action","publicSponsorAsset");
+              assetUrl.searchParams.set("id",String(sponsor.id||""));
+              const assetResponse=await fetch(assetUrl.toString(),{cache:"no-store"});
+              const asset=await assetResponse.json();
+              if(asset.error)throw new Error(asset.error);
+              logo=`data:${asset.mimeType};base64,${asset.data}`;
+            }catch(error){
+              console.error(`Could not load approved logo for partner ${sponsor.id}.`,error);
+            }
+          }
+          return {...sponsor,logo};
+        }));
+        const managedById=new Map(loaded.map(sponsor=>[String(sponsor.id),sponsor]));
+        const staticIds=new Set(sponsors.map(sponsor=>`STATIC-${sponsor.mark}`));
+        const merged=sponsors.map(sponsor=>{
+          const id=`STATIC-${sponsor.mark}`;
+          const managed=managedById.get(id);
+          if(!managed)return {...sponsor,id,active:true};
+          return {
+            ...sponsor,
+            id,
+            name:managed.name||sponsor.name,
+            nameMr:managed.name||sponsor.nameMr,
+            business:managed.firmName||sponsor.business,
+            businessMr:managed.firmName||sponsor.businessMr,
+            logo:managed.logo||sponsor.logo||"",
+            logoAlt:managed.name?`${managed.name} logo`:sponsor.logoAlt,
+            opportunity:false,
+            active:managed.active!==false
+          };
+        }).filter(sponsor=>sponsor.active);
+        const added=loaded.filter(sponsor=>!staticIds.has(String(sponsor.id))&&sponsor.active!==false)
+          .map((sponsor,index)=>({
+            id:sponsor.id,
+            mark:String(index+1).padStart(2,"0"),
+            tier:"supportPartner",
+            name:sponsor.name,
+            nameMr:sponsor.name,
+            business:sponsor.firmName,
+            businessMr:sponsor.firmName,
+            logo:sponsor.logo||"",
+            logoAlt:`${sponsor.name} logo`
+          }));
+        if(!cancelled)setSponsorCards([...merged,...added]);
+      }catch(error){
+        console.error("Could not load the public partner list.",error);
       }
     })();
     return()=>{cancelled=true};
@@ -531,7 +598,7 @@ function App() {
       </section>
 
       <section id="sponsors" className="section section-tint"><div className="in"><div className="section-heading rv"><span className="section-kicker">{t.partnersKicker}</span><h2>{t.partnersTitle}</h2><p>{t.partnersSub}</p></div>
-        <div className="g sponsor-grid">{sponsors.map(s=><article className={"c sponsor-card"+(s.partnerLabel?" sponsor-featured":s.opportunity?" sponsor-opportunity":"")} key={s.mark}><div className={"sponsor-logo"+(!s.logo?" sponsor-placeholder":"")}>{s.logo?<img src={s.logo} alt={s.logoAlt||""} loading="eager" />:<span>{t.yourBrandHere}</span>}</div><div className="sponsor-copy">{s.partnerLabel&&<span className="sponsor-partner-label">{t[s.partnerLabel]||s.partnerLabel}</span>}{s.opportunity&&<span className="sponsor-open-label">{t.sponsorshipAvailable}</span>}{(s.opportunity||!s.partnerLabel)&&<span className="sponsor-tier">{t[s.tier]||s.tier}</span>}<h3>{s.opportunity?t.yourBusinessHere:(language==="mr"?s.nameMr:s.name)}</h3><p>{s.opportunity?t.sponsorInvitation:(language==="mr"?s.businessMr:s.business)}</p>{s.opportunity&&<a className="sponsor-contact" href="https://www.instagram.com/bjs_premierleague_kurundwad" target="_blank" rel="noopener noreferrer">{t.sponsorEnquiry} ↗</a>}</div></article>)}</div>
+        <div className="g sponsor-grid">{sponsorCards.map(s=><article className={"c sponsor-card"+(s.partnerLabel?" sponsor-featured":s.opportunity?" sponsor-opportunity":"")} key={s.id||s.mark}><div className={"sponsor-logo"+(!s.logo?" sponsor-placeholder":"")}>{s.logo?<img src={s.logo} alt={s.logoAlt||""} loading="eager" />:<span>{t.yourBrandHere}</span>}</div><div className="sponsor-copy">{s.partnerLabel&&<span className="sponsor-partner-label">{t[s.partnerLabel]||s.partnerLabel}</span>}{s.opportunity&&<span className="sponsor-open-label">{t.sponsorshipAvailable}</span>}{(s.opportunity||!s.partnerLabel)&&<span className="sponsor-tier">{t[s.tier]||s.tier}</span>}<h3>{s.opportunity?t.yourBusinessHere:(language==="mr"?s.nameMr:s.name)}</h3><p>{s.opportunity?t.sponsorInvitation:(language==="mr"?s.businessMr:s.business)}</p>{s.opportunity&&<a className="sponsor-contact" href="https://www.instagram.com/bjs_premierleague_kurundwad" target="_blank" rel="noopener noreferrer">{t.sponsorEnquiry} ↗</a>}</div></article>)}</div>
       </div></section>
 
       <section id="team-owners" className="section section-tint"><div className="in"><div className="section-heading rv"><span className="section-kicker">{TEAM_COPY[language].kicker}</span><h2>{TEAM_COPY[language].title}</h2><p>{TEAM_COPY[language].subtitle}</p></div>
