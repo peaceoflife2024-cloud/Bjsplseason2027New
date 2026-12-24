@@ -6,7 +6,7 @@ export const config = {
   upiId: import.meta.env.VITE_UPI_ID || "vrualase-7@okhdfcbank",
   gpayNumber: import.meta.env.VITE_GPAY_NUMBER || "8888604215",
   upiPayee: import.meta.env.VITE_UPI_PAYEE || "Abhishek Magdum",
-  sheetsUrl: import.meta.env.VITE_SHEETS_URL || ""
+  sheetsUrl: import.meta.env.VITE_SHEETS_URL || "https://script.google.com/macros/s/AKfycbwoA8BzO1R1Rl6Y2DEbryOnGX4RINDms73pQ28zlGhSFZX-rSvB8qCVg_dFDUAtk-fpNA/exec"
 };
 
 export const winners = [
