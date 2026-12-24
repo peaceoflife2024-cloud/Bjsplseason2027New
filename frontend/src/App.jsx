@@ -413,6 +413,24 @@ function App() {
   },[]);
 
   useEffect(()=>{
+    const revealItems=document.querySelectorAll(".rv");
+    if(!("IntersectionObserver" in window)){
+      revealItems.forEach(item=>item.classList.add("in2"));
+      return;
+    }
+    const observer=new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          entry.target.classList.add("in2");
+          observer.unobserve(entry.target);
+        }
+      });
+    });
+    revealItems.forEach(item=>observer.observe(item));
+    return()=>observer.disconnect();
+  },[]);
+
+  useEffect(()=>{
     if(!config.sheetsUrl)return;
     let cancelled=false;
     (async()=>{
