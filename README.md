@@ -7,7 +7,7 @@ React and Tailwind frontend with a separate Google Apps Script backend for BJS P
 ```text
 jain-turf-cricket/
 ├── frontend/   # React + Vite + Tailwind public site and admin dashboard
-├── backend/    # Google Apps Script backend
+├── backend/    # Google Apps Script backend ok
 ├── images/     # Original asset collection
 └── README.md
 ```
