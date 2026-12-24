@@ -89,7 +89,7 @@ const TEAM_COPY = {
 };
 
 const PLAYER_FIELDS_EN = [
-  ["name","Full name","text",true],["whatsapp","WhatsApp number","tel",true],["email","Email","email",true],
+  ["name","Full name","text",true],["whatsapp","WhatsApp number","tel",true],["email","Email (optional)","email",false],
   ["dob","Date of birth","date",true],["role","Playing role",["Batter","Bowler","All-rounder","Wicketkeeper"],true],
   ["jersey","Jersey size",["34","36","38","40","42","44","46","48"],true],["jerseyName","Preferred name on jersey/kit (optional)","text",false],
   ["photo","Player photo","file",true],["paymentProof","Payment screenshot","file",true],["paymentDone","Payment completed?",["Yes","No"],true]
@@ -169,7 +169,7 @@ function Brand({footer=false}) {
 function RegistrationForm({kind,language}) {
   const fields=kind==="player"
     ? (language==="mr"
-      ? [["name","पूर्ण नाव","text",true],["whatsapp","WhatsApp नंबर","tel",true],["email","ईमेल","email",true],["dob","जन्मतारीख","date",true],["role","खेळण्याची भूमिका",["फलंदाज","गोलंदाज","अष्टपैलू","यष्टीरक्षक"],true],["jersey","जर्सी साइज",["34","36","38","40","42","44","46","48"],true],["jerseyName","जर्सी/किटवर छापायचे नाव (ऐच्छिक)","text",false],["photo","खेळाडूचा फोटो","file",true],["paymentProof","पेमेंटचा स्क्रीनशॉट","file",true],["paymentDone","पेमेंट पूर्ण केले आहे का?",["होय","नाही"],true]]
+      ? [["name","पूर्ण नाव","text",true],["whatsapp","WhatsApp नंबर","tel",true],["email","ईमेल (ऐच्छिक)","email",false],["dob","जन्मतारीख","date",true],["role","खेळण्याची भूमिका",["फलंदाज","गोलंदाज","अष्टपैलू","यष्टीरक्षक"],true],["jersey","जर्सी साइज",["34","36","38","40","42","44","46","48"],true],["jerseyName","जर्सी/किटवर छापायचे नाव (ऐच्छिक)","text",false],["photo","खेळाडूचा फोटो","file",true],["paymentProof","पेमेंटचा स्क्रीनशॉट","file",true],["paymentDone","पेमेंट पूर्ण केले आहे का?",["होय","नाही"],true]]
       : PLAYER_FIELDS_EN)
     : (language==="mr"
       ? [["name","मालकाचे नाव","text",true],["coOwnerName","दुसऱ्या मालकाचे नाव (ऐच्छिक)","text",false],["whatsapp","WhatsApp नंबर","tel",true],["email","ईमेल","email",true],["biz","व्यवसाय / फर्म (ऐच्छिक)","text",false],["team","संघाचे नाव","text",true],["teamLogo","संघाचा लोगो (ऐच्छिक)","file",false],["photo","मालकाचा फोटो","file",true],["paymentProof","पेमेंटचा स्क्रीनशॉट","file",true],["paymentDone","पेमेंट पूर्ण केले आहे का?",["होय","नाही"],true],["notes","संदेश","area",false]]
@@ -260,7 +260,7 @@ function RegistrationForm({kind,language}) {
       }
     }
     if(!/^\d{10}$/.test(values.whatsapp||"")){setMessage(language==="mr"?"वैध १० अंकी WhatsApp क्रमांक टाका.":"Enter a valid 10-digit WhatsApp number.");return;}
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email||"")){setMessage("Enter a valid email address.");return;}
+    if(values.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email)){setMessage("Enter a valid email address.");return;}
     if(values.dob){
       const match=/^(\d{2})\/(\d{2})\/(\d{4})$/.exec(values.dob);
       if(!match){setMessage(language==="mr"?"जन्मतारीख DD/MM/YYYY स्वरूपात टाका.":"Enter date of birth in DD/MM/YYYY format.");return;}
@@ -298,7 +298,10 @@ function RegistrationForm({kind,language}) {
         const existingId=lookup.id||lookup.registrationId||"";
         if(existingId)localStorage.setItem(storageKey,JSON.stringify({id:existingId,email:String(values.email||"").trim(),whatsapp:String(values.whatsapp||"").trim()}));
         setExisting(existingId);
-        setMessage(language==="mr"?`या ईमेल किंवा WhatsApp क्रमांकावर आधीच नोंदणी आहे${existingId?`. अर्ज क्रमांक: ${existingId}`:"."}`:`This email or WhatsApp number is already registered${existingId?`. Application reference: ${existingId}`:"."}`);
+        const duplicateText=values.email
+          ? (language==="mr"?"या ईमेल किंवा WhatsApp क्रमांकावर आधीच नोंदणी आहे":"This email or WhatsApp number is already registered")
+          : (language==="mr"?"या WhatsApp क्रमांकावर आधीच नोंदणी आहे":"This WhatsApp number is already registered");
+        setMessage(`${duplicateText}${existingId?`. ${language==="mr"?"अर्ज क्रमांक":"Application reference"}: ${existingId}`:"."}`);
         setLoading(false);
         return;
       }
