@@ -3,7 +3,7 @@ export const config = {
   venue: "कुरुंदवाड",
   playerFee: Number(import.meta.env.VITE_PLAYER_FEE || 300),
   ownerFee: Number(import.meta.env.VITE_OWNER_FEE || 7000),
-  upiId: import.meta.env.VITE_UPI_ID || "vrualase-7@okhdfcbank",
+  upiId: import.meta.env.VITE_UPI_ID || "vrualase-4@oksbi",
   gpayNumber: import.meta.env.VITE_GPAY_NUMBER || "8888604215",
   upiPayee: import.meta.env.VITE_UPI_PAYEE || "Abhishek Magdum",
   sheetsUrl: import.meta.env.VITE_SHEETS_URL || "https://script.google.com/macros/s/AKfycbwoA8BzO1R1Rl6Y2DEbryOnGX4RINDms73pQ28zlGhSFZX-rSvB8qCVg_dFDUAtk-fpNA/exec"

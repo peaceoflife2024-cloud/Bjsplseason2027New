@@ -1,5 +1,5 @@
 const PLAYER_HEADERS = [
-  "id", "createdAt", "name", "whatsapp", "email", "age", "role",
+  "id", "createdAt", "name", "whatsapp", "email", "dob", "role",
   "jersey", "jerseyName", "paymentDone", "photoUrl", "paymentProofUrl", "assignedTeam",
   "paymentStatus", "status", "assignedOwnerEmail", "confirmationEmailSent"
 ];
@@ -275,7 +275,7 @@ function folderForUploads() {
 
 function paymentConfigurationIssues() {
   const properties = PropertiesService.getScriptProperties();
-  const vpa = "vrualase-7@okhdfcbank";
+  const vpa = "vrualase-4@oksbi";
   if (properties.getProperty("UPI_ID") !== vpa) {
     properties.setProperty("UPI_ID", vpa);
   }
@@ -328,13 +328,13 @@ function fileIdFromUpload(data, urlKey, idKey) {
 
 function validateSubmission(sheetName, data) {
   const required = sheetName === "players"
-    ? ["name", "whatsapp", "age", "role", "jersey", "paymentDone"]
+    ? ["name", "whatsapp", "email", "dob", "role", "jersey", "paymentDone"]
     : ["name", "whatsapp", "email", "team", "paymentDone"];
   const missing = required.filter(key => !String(data[key] || "").trim());
   if (missing.length) throw new Error("Missing required fields: " + missing.join(", "));
   if (!/^\d{10}$/.test(String(data.whatsapp))) throw new Error("WhatsApp number must be exactly 10 digits.");
   data.email = String(data.email || "").trim();
-  if (data.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) throw new Error("Enter a valid email address.");
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) throw new Error("Enter a valid email address.");
   if (String(data.paymentDone).toLowerCase() !== "yes") {
     throw new Error("Payment must be completed before registration.");
   }
@@ -346,11 +346,19 @@ function validateSubmission(sheetName, data) {
       "यष्टीरक्षक": "Wicketkeeper"
     };
     data.role = roleMap[String(data.role)] || String(data.role);
-    const ageValue = String(data.age);
-    const age = Number(ageValue);
-    if (!/^[1-9]\d*$/.test(ageValue) || !Number.isSafeInteger(age)) {
-      throw new Error("Enter age as a whole number of years.");
+    const dob = String(data.dob || "").trim();
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(dob)) throw new Error("Enter a valid date of birth.");
+    const [year, month, day] = dob.split("-").map(Number);
+    const birthDate = new Date(0);
+    birthDate.setUTCHours(0, 0, 0, 0);
+    birthDate.setUTCFullYear(year, month - 1, day);
+    if (birthDate.getUTCFullYear() !== year || birthDate.getUTCMonth() !== month - 1 || birthDate.getUTCDate() !== day) {
+      throw new Error("Enter a valid date of birth.");
     }
+    if (dob > Utilities.formatDate(new Date(), "Asia/Kolkata", "yyyy-MM-dd")) {
+      throw new Error("Date of birth cannot be in the future.");
+    }
+    data.dob = dob;
     if (["36", "38", "40", "42", "44", "46"].indexOf(String(data.jersey)) === -1) {
       throw new Error("Select a valid jersey number.");
     }
@@ -991,7 +999,7 @@ function doGet(event) {
         profile: {
           id: data.id, createdAt: data.createdAt, name: data.name,
           whatsapp: data.whatsapp, email: data.email,
-          age: data.age,
+          dob: data.dob,
           role: data.role, jersey: data.jersey, jerseyName: data.jerseyName || "",
           paymentDone: data.paymentDone,
           photoFileId: photoFileId,

@@ -10,7 +10,7 @@ This folder contains the existing Google Apps Script backend.
 4. Add `appsscript.json` as the Apps Script manifest.
 5. Set Script Properties:
    - `ADMIN_KEY`
-   - `UPI_ID`: `vrualase-7@okhdfcbank`
+   - `UPI_ID`: `vrualase-4@oksbi`
    - Google Pay number: `8888604215` (displayed by the frontend)
    - `UPI_PAYEE`
    - `PAYMENTS_ENABLED=true`
@@ -26,9 +26,9 @@ Season 2 team management is configured for 10 teams. If the Script Property alre
 
 After updating the Apps Script source, deploy a new Web app version for the public team list and owner slot assignments to take effect.
 
-Player email is optional; WhatsApp remains required and is used to prevent duplicate registrations. Confirmation email and email-based player sign-in are available only when an email address is provided. Team-owner email remains required for owner sign-in.
+Player email and WhatsApp are required; both are used to prevent duplicate registrations. Confirmation email and email-based player sign-in use the supplied email address. Team-owner email remains required for owner sign-in.
 
-Player registration collects age in whole years instead of date of birth. Existing DOB values in the spreadsheet are left untouched; new registrations save age in the `age` column.
+Player registration collects date of birth instead of age. Existing age values in the spreadsheet are left untouched; new registrations save DOB in the `dob` column.
 
 The public footer includes an approximate unique-browser count. The browser keeps a random ID in local storage; the backend stores only its SHA-256 hash and first-seen time in a separate `SiteVisitors` sheet. This does not store IP addresses or contact details. The count starts after deployment, cannot include past visits, and may count one person more than once if they use different browsers/devices or clear browser storage.
 

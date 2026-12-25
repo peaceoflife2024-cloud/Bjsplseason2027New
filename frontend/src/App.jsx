@@ -94,11 +94,22 @@ const PLAYER_REGISTRATION_LIMIT = 80;
 const PLAYER_REGISTRATION_DEADLINE = new Date("2027-01-03T23:59:59+05:30");
 
 const PLAYER_FIELDS_EN = [
-  ["name","Full name","text",true],["whatsapp","WhatsApp number","tel",true],["email","Email (optional)","email",false],
-  ["age","Age (years)","number",true],["role","Playing role",["Batter","Bowler","All-rounder","Wicketkeeper"],true],
+  ["name","Full name","text",true],["whatsapp","WhatsApp number","tel",true],["email","Email address","email",true],
+  ["dob","Date of birth","date",true],["role","Playing role",["Batter","Bowler","All-rounder","Wicketkeeper"],true],
   ["jersey","Jersey size",jerseySizes,true],["jerseyName","Preferred name on jersey/kit (optional)","text",false],
   ["photo","Player photo","file",true],["paymentProof","Payment screenshot","file",true],["paymentDone","Payment completed?",["Yes","No"],true]
 ];
+function localDateValue(date=new Date()) {
+  return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,"0")}-${String(date.getDate()).padStart(2,"0")}`;
+}
+function isValidDateOfBirth(value) {
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(value))return false;
+  const [year,month,day]=value.split("-").map(Number);
+  const date=new Date(0);
+  date.setUTCHours(0,0,0,0);
+  date.setUTCFullYear(year,month-1,day);
+  return date.getUTCFullYear()===year&&date.getUTCMonth()===month-1&&date.getUTCDate()===day&&value<=localDateValue();
+}
 function filePayload(file) {
   return new Promise((resolve,reject)=>{
     const reader=new FileReader();
@@ -258,7 +269,7 @@ function Brand({footer=false}) {
 function RegistrationForm({kind,language,playerRegistrationOpen=true,ownerLoginEnabled=false}) {
   const fields=kind==="player"&&playerRegistrationOpen
     ? (language==="mr"
-      ? [["name","पूर्ण नाव","text",true],["whatsapp","WhatsApp नंबर","tel",true],["email","ईमेल (ऐच्छिक)","email",false],["age","वय (वर्षे)","number",true],["role","खेळण्याची भूमिका",["फलंदाज","गोलंदाज","अष्टपैलू","यष्टीरक्षक"],true],["jersey","जर्सी साइज",jerseySizes,true],["jerseyName","जर्सी/किटवर छापायचे नाव (ऐच्छिक)","text",false],["photo","खेळाडूचा फोटो","file",true],["paymentProof","पेमेंटचा स्क्रीनशॉट","file",true],["paymentDone","पेमेंट पूर्ण केले आहे का?",["होय","नाही"],true]]
+      ? [["name","पूर्ण नाव","text",true],["whatsapp","WhatsApp नंबर","tel",true],["email","ईमेल","email",true],["dob","जन्मतारीख","date",true],["role","खेळण्याची भूमिका",["फलंदाज","गोलंदाज","अष्टपैलू","यष्टीरक्षक"],true],["jersey","जर्सी साइज",jerseySizes,true],["jerseyName","जर्सी/किटवर छापायचे नाव (ऐच्छिक)","text",false],["photo","खेळाडूचा फोटो","file",true],["paymentProof","पेमेंटचा स्क्रीनशॉट","file",true],["paymentDone","पेमेंट पूर्ण केले आहे का?",["होय","नाही"],true]]
       : PLAYER_FIELDS_EN)
     : [];
   const [values,setValues]=useState({});
@@ -335,9 +346,8 @@ function RegistrationForm({kind,language,playerRegistrationOpen=true,ownerLoginE
     }
     if(!/^\d{10}$/.test(values.whatsapp||"")){setMessage(language==="mr"?"वैध १० अंकी WhatsApp क्रमांक टाका.":"Enter a valid 10-digit WhatsApp number.");return;}
     if(values.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email)){setMessage("Enter a valid email address.");return;}
-    const age=Number(values.age);
-    if(!/^[1-9]\d*$/.test(String(values.age||""))||!Number.isSafeInteger(age)){
-      setMessage(language==="mr"?"वय पूर्ण वर्षांमध्ये टाका.":"Enter age as a whole number of years.");return;
+    if(!isValidDateOfBirth(String(values.dob||""))){
+      setMessage(language==="mr"?"वैध जन्मतारीख टाका.":"Enter a valid date of birth that is not in the future.");return;
     }
     if(values.photo?.[0]&&(!["image/jpeg","image/png","image/webp"].includes(values.photo[0].type)||values.photo[0].size>3*1024*1024)){
       setMessage(language==="mr"?"फोटो JPG, PNG किंवा WebP स्वरूपात आणि 3 MB पेक्षा कमी असावा.":"Use a JPG, PNG or WebP image smaller than 3 MB.");return;
@@ -407,7 +417,7 @@ function RegistrationForm({kind,language,playerRegistrationOpen=true,ownerLoginE
       else if(type==="area")control=<textarea id={kind+"_"+name} value={values[name]||""} onChange={e=>setValue(name,e.target.value)} />;
       else if(type==="file")control=<input id={kind+"_"+name} required={required} type="file" accept="image/jpeg,image/png,image/webp" onChange={e=>setValue(name,e.target.files)} />;
       else if(name==="whatsapp")control=<input id={kind+"_"+name} required={required} type="tel" inputMode="numeric" pattern="[0-9]{10}" maxLength="10" value={values[name]||""} onChange={e=>setValue(name,e.target.value.replace(/\D/g,"").slice(0,10))} />;
-      else if(name==="age")control=<input id={kind+"_"+name} required={required} type="number" min="1" step="1" inputMode="numeric" value={values[name]||""} onChange={e=>setValue(name,e.target.value)} />;
+      else if(name==="dob")control=<input id={kind+"_"+name} required={required} type="date" max={localDateValue()} value={values[name]||""} onChange={e=>setValue(name,e.target.value)} />;
       else control=<input id={kind+"_"+name} required={required} type={type} value={values[name]||""} onChange={e=>setValue(name,e.target.value)} />;
       const paymentPanel=name==="photo"?<div className="payment-panel">
         <div><span className="payment-kicker">{kind==="player"?(language==="mr"?"खेळाडू नोंदणी शुल्क":"Player registration fee"):(language==="mr"?"संघमालक नोंदणी शुल्क":"Team owner registration fee")}</span><strong>{kind==="player"?`₹${config.playerFee}`:`₹${config.ownerFee}`}</strong></div>
