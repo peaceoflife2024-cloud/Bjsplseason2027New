@@ -10,7 +10,7 @@ This folder contains the existing Google Apps Script backend.
 4. Add `appsscript.json` as the Apps Script manifest.
 5. Set Script Properties:
    - `ADMIN_KEY`
-   - `UPI_ID`: `vrualase-4@oksbi`
+   - `UPI_ID`: `omkarambade07@okhdfcbank`
    - Google Pay number: `8888604215` (displayed by the frontend)
    - `UPI_PAYEE`
    - `PAYMENTS_ENABLED=true`

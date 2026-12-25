@@ -166,7 +166,7 @@ function folderForUploads() {
 
 function paymentConfigurationIssues() {
   const properties = PropertiesService.getScriptProperties();
-  const vpa = "vrualase-4@oksbi";
+  const vpa = "omkarambade07@okhdfcbank";
   if (properties.getProperty("UPI_ID") !== vpa) {
     properties.setProperty("UPI_ID", vpa);
   }

@@ -5,7 +5,7 @@ const CFG = {
   contact: "लवकरच जाहीर",          // उदा. "+91 98XXXXXXXX"
   playerFee: 300,
   ownerFee: 7000,
-  upiId: "vrualase-4@oksbi",
+  upiId: "omkarambade07@okhdfcbank",
   gpayNumber: "8888604215",
   upiPayee: "Abhishek Magdum",
   paymentsEnabled: true,            // लाभार्थ्याचे नाव आणि backend निश्चित झाल्यावरच true करा
