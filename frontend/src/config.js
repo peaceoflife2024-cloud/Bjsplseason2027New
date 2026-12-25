@@ -29,13 +29,13 @@ const teamFallbacks = {
   "01": { name: "Arihant Solar", owners: ["Mr. Niraj Patil"], logo: "/images/teams/team-01-logo.jpg" },
   "02": { name: "Prakash Paint's", owners: ["Mr. Prashant Pattekari"], logo: "/images/teams/team-02-logo.jpeg" },
   "03": { name: "Chinchwade Indian's", owners: ["Mr. Bhimrao Chinchwade"], logo: "/images/teams/team-03-logo.jpg" },
-  "04": { name: "", owners: ["Adv. Jaykumar Pomaje"], logo: "" },
+  "04": { name: "Jay Ho Jaguars", owners: ["Adv. Jaykumar Pomaje"], logo: "/images/teams/team-04-logo.webp" },
   "05": { name: "Abhay Icecream", owners: ["Mr. Sammed Nitave"], logo: "/images/teams/team-05-logo.jpg" },
   "06": { name: "", owners: ["Mr. Shreyas Patil"], logo: "" },
   "07": { name: "Jawahar Patil Foundation", owners: ["Mr. Sammed Patil", "Mr. Akshay Patil"], logo: "/images/teams/team-07-logo.png" },
   "08": { name: "Olympus Academy", owners: ["Mr. Abhinandan Chinchwade"], logo: "/images/teams/team-08-logo.png" },
   "09": { name: "Ashtak Distributor's", owners: ["Mr. Ashtak Gudale"], logo: "/images/teams/team-09-logo.png" },
-  "10": { name: "", owners: ["Mr. Rakesh Patil"], logo: "" }
+  "10": { name: "Golden Future", owners: ["Mr. Rakesh Patil"], logo: "/images/teams/team-10-logo.webp" }
 };
 
 export const seasonTeams = Array.from({ length: 10 }, (_, index) => {
