@@ -351,7 +351,7 @@ function validateSubmission(sheetName, data) {
     if (!/^[1-9]\d*$/.test(ageValue) || !Number.isSafeInteger(age)) {
       throw new Error("Enter age as a whole number of years.");
     }
-    if (["34", "36", "38", "40", "42", "44", "46", "48"].indexOf(String(data.jersey)) === -1) {
+    if (["36", "38", "40", "42", "44", "46"].indexOf(String(data.jersey)) === -1) {
       throw new Error("Select a valid jersey number.");
     }
   }
@@ -1124,7 +1124,7 @@ function updatePlayerDetails(id, fields) {
   }
   if (Object.prototype.hasOwnProperty.call(fields, "jersey")) {
     updates.jersey = String(fields.jersey || "").trim();
-    if (["34", "36", "38", "40", "42", "44", "46", "48"].indexOf(updates.jersey) === -1) {
+    if (["36", "38", "40", "42", "44", "46"].indexOf(updates.jersey) === -1) {
       throw new Error("Select a valid jersey size.");
     }
   }

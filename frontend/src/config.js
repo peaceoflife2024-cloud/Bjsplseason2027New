@@ -9,6 +9,15 @@ export const config = {
   sheetsUrl: import.meta.env.VITE_SHEETS_URL || "https://script.google.com/macros/s/AKfycbwoA8BzO1R1Rl6Y2DEbryOnGX4RINDms73pQ28zlGhSFZX-rSvB8qCVg_dFDUAtk-fpNA/exec"
 };
 
+export const jerseySizes = [
+  { size: "S", number: "36" },
+  { size: "M", number: "38" },
+  { size: "L", number: "40" },
+  { size: "XL", number: "42" },
+  { size: "XXL", number: "44" },
+  { size: "XXXL", number: "46" }
+];
+
 export const winners = [
   { n: "ARIHANT SOLAR", nMr: "ARIHANT SOLAR", t: "Winning team", tMr: "विजेता संघ", y: "Season 1 • 2026", yMr: "सीझन १ • २०२६", photo: "/images/winners/season-1-champions-arihant-solar.jpg", alt: "Arihant Solar, Season 1 champions" },
   { n: "PRAKASH PAINTS COLOUR KINGS", nMr: "PRAKASH PAINTS COLOUR KINGS", t: "Runner-up team", tMr: "उपविजेता संघ", y: "Season 1 • 2026", yMr: "सीझन १ • २०२६", photo: "/images/winners/season-1-runners-up-prakash-paints.jpg", alt: "Season 1 runners-up" },

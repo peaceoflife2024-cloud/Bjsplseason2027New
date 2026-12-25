@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useState } from "react";
-import { config, seasonTeams, sponsors, winners } from "./config";
+import { config, jerseySizes, seasonTeams, sponsors, winners } from "./config";
 import Admin from "./Admin";
 
 const COPY = {
@@ -96,7 +96,7 @@ const PLAYER_REGISTRATION_DEADLINE = new Date("2027-01-03T23:59:59+05:30");
 const PLAYER_FIELDS_EN = [
   ["name","Full name","text",true],["whatsapp","WhatsApp number","tel",true],["email","Email (optional)","email",false],
   ["age","Age (years)","number",true],["role","Playing role",["Batter","Bowler","All-rounder","Wicketkeeper"],true],
-  ["jersey","Jersey size",["34","36","38","40","42","44","46","48"],true],["jerseyName","Preferred name on jersey/kit (optional)","text",false],
+  ["jersey","Jersey size",jerseySizes,true],["jerseyName","Preferred name on jersey/kit (optional)","text",false],
   ["photo","Player photo","file",true],["paymentProof","Payment screenshot","file",true],["paymentDone","Payment completed?",["Yes","No"],true]
 ];
 function filePayload(file) {
@@ -258,7 +258,7 @@ function Brand({footer=false}) {
 function RegistrationForm({kind,language,playerRegistrationOpen=true,ownerLoginEnabled=false}) {
   const fields=kind==="player"&&playerRegistrationOpen
     ? (language==="mr"
-      ? [["name","पूर्ण नाव","text",true],["whatsapp","WhatsApp नंबर","tel",true],["email","ईमेल (ऐच्छिक)","email",false],["age","वय (वर्षे)","number",true],["role","खेळण्याची भूमिका",["फलंदाज","गोलंदाज","अष्टपैलू","यष्टीरक्षक"],true],["jersey","जर्सी साइज",["34","36","38","40","42","44","46","48"],true],["jerseyName","जर्सी/किटवर छापायचे नाव (ऐच्छिक)","text",false],["photo","खेळाडूचा फोटो","file",true],["paymentProof","पेमेंटचा स्क्रीनशॉट","file",true],["paymentDone","पेमेंट पूर्ण केले आहे का?",["होय","नाही"],true]]
+      ? [["name","पूर्ण नाव","text",true],["whatsapp","WhatsApp नंबर","tel",true],["email","ईमेल (ऐच्छिक)","email",false],["age","वय (वर्षे)","number",true],["role","खेळण्याची भूमिका",["फलंदाज","गोलंदाज","अष्टपैलू","यष्टीरक्षक"],true],["jersey","जर्सी साइज",jerseySizes,true],["jerseyName","जर्सी/किटवर छापायचे नाव (ऐच्छिक)","text",false],["photo","खेळाडूचा फोटो","file",true],["paymentProof","पेमेंटचा स्क्रीनशॉट","file",true],["paymentDone","पेमेंट पूर्ण केले आहे का?",["होय","नाही"],true]]
       : PLAYER_FIELDS_EN)
     : [];
   const [values,setValues]=useState({});
@@ -403,7 +403,7 @@ function RegistrationForm({kind,language,playerRegistrationOpen=true,ownerLoginE
     {kind==="player"&&!playerRegistrationOpen&&<p className="field-note registration-notice">{language==="mr"?"खेळाडू नोंदणी बंद झाली आहे.":"Player registration is closed."}</p>}
     {fields.map(([name,label,type,required])=>{
       let control;
-      if(Array.isArray(type))control=<select id={kind+"_"+name} required={required} value={values[name]||""} onChange={e=>setValue(name,e.target.value)}><option value="">{language==="mr"?"निवडा":"Select"}</option>{type.map(option=><option key={option} value={option}>{option}</option>)}</select>;
+      if(Array.isArray(type))control=<select id={kind+"_"+name} required={required} value={values[name]||""} onChange={e=>setValue(name,e.target.value)}><option value="">{language==="mr"?"निवडा":"Select"}</option>{type.map(option=>typeof option==="string"?<option key={option} value={option}>{option}</option>:<option key={option.number} value={option.number}>{option.size} ({option.number})</option>)}</select>;
       else if(type==="area")control=<textarea id={kind+"_"+name} value={values[name]||""} onChange={e=>setValue(name,e.target.value)} />;
       else if(type==="file")control=<input id={kind+"_"+name} required={required} type="file" accept="image/jpeg,image/png,image/webp" onChange={e=>setValue(name,e.target.files)} />;
       else if(name==="whatsapp")control=<input id={kind+"_"+name} required={required} type="tel" inputMode="numeric" pattern="[0-9]{10}" maxLength="10" value={values[name]||""} onChange={e=>setValue(name,e.target.value.replace(/\D/g,"").slice(0,10))} />;

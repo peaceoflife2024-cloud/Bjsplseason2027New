@@ -1,5 +1,5 @@
 const PLAYER_HEADERS = [
-  "id", "createdAt", "name", "whatsapp", "email", "dob", "role",
+  "id", "createdAt", "name", "whatsapp", "email", "age", "role",
   "jersey", "jerseyName", "paymentDone", "photoUrl", "paymentProofUrl", "assignedTeam",
   "paymentStatus", "status", "assignedOwnerEmail", "confirmationEmailSent"
 ];
@@ -219,12 +219,13 @@ function fileIdFromUpload(data, urlKey, idKey) {
 
 function validateSubmission(sheetName, data) {
   const required = sheetName === "players"
-    ? ["name", "whatsapp", "email", "dob", "role", "jersey", "paymentDone"]
+    ? ["name", "whatsapp", "age", "role", "jersey", "paymentDone"]
     : ["name", "whatsapp", "email", "team", "paymentDone"];
   const missing = required.filter(key => !String(data[key] || "").trim());
   if (missing.length) throw new Error("Missing required fields: " + missing.join(", "));
   if (!/^\d{10}$/.test(String(data.whatsapp))) throw new Error("WhatsApp number must be exactly 10 digits.");
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(data.email))) throw new Error("Enter a valid email address.");
+  data.email = String(data.email || "").trim();
+  if (data.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) throw new Error("Enter a valid email address.");
   if (String(data.paymentDone).toLowerCase() !== "yes") {
     throw new Error("Payment must be completed before registration.");
   }
@@ -236,12 +237,12 @@ function validateSubmission(sheetName, data) {
       "यष्टीरक्षक": "Wicketkeeper"
     };
     data.role = roleMap[String(data.role)] || String(data.role);
-    const dobValue = String(data.dob);
-    const dob = /^\d{4}-\d{2}-\d{2}$/.test(dobValue) ? new Date(dobValue + "T00:00:00Z") : null;
-    if (!dob || isNaN(dob.getTime()) || dob.toISOString().slice(0, 10) !== dobValue || dob.getTime() > Date.now()) {
-      throw new Error("Enter a valid date of birth.");
+    const ageValue = String(data.age);
+    const age = Number(ageValue);
+    if (!/^[1-9]\d*$/.test(ageValue) || !Number.isSafeInteger(age)) {
+      throw new Error("Enter age as a whole number of years.");
     }
-    if (["34", "36", "38", "40", "42", "44", "46", "48"].indexOf(String(data.jersey)) === -1) {
+    if (["36", "38", "40", "42", "44", "46"].indexOf(String(data.jersey)) === -1) {
       throw new Error("Select a valid jersey number.");
     }
   }
@@ -726,7 +727,7 @@ function doGet(event) {
         profile: {
           id: data.id, createdAt: data.createdAt, name: data.name,
           whatsapp: data.whatsapp, email: data.email,
-          dob: data.dob,
+          age: data.age,
           role: data.role, jersey: data.jersey, jerseyName: data.jerseyName || "",
           paymentDone: data.paymentDone,
           photoFileId: photoFileId,
